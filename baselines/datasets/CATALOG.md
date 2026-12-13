@@ -6,7 +6,7 @@ Columns: `ID | Name | Modality | URL (opened) | License | Version/hash | #sample
 
 | ID | Name | Modality | URL | License | Version/hash | #samples | Size | Download status | Relevance | Best use | Known problems | Cite key |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| D2.1 | D-Fire | RGB image+boxes (fire, smoke) | UNVERIFIED | | | | | TODO | | | | |
+| D2.1 | D-Fire | RGB image+boxes (fire, smoke) | https://github.com/gaia-solutions-on-demand/DFireDataset | CC0 1.0 on the repo LICENSE; README keeps PublicDataset* under the original providers | commit 3890a756b224855f4f7ef8d237a70bc1834a4714 (2026-10-18) | README rows: 1164 only fire, 5867 only smoke, 4658 both, 9838 none | not downloaded | NEEDS_HUMAN | 5 | vision-pretrain | OneDrive image link returned HTTP 401/403. Class index is not in utils.py. Also the eval set once the official split is on disk. | devenancio2022lowpower |
 | D2.2 | FASDD | RGB image+boxes (fire, smoke) | UNVERIFIED | | | | | TODO | | | | |
 | D2.3 | Smoke Detection IoT (Kaggle) | sensor time series | UNVERIFIED | | | | | TODO | | | | |
 | D2.4 | NIST fire / smoke-alarm test data | sensor time series | UNVERIFIED | | | | | TODO | | | | |
