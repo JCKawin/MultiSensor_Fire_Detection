@@ -118,6 +118,12 @@ Agent: append an entry whenever you choose between options, deviate from a paper
 - Reason: D2.7 froze the official directories. The dataset README says augmentation made 3 versions of each source image. Cross-dataset hits at Hamming ≤ 6 were 0 on the pixels that exist. D-Fire and FASDD pixels are still absent.
 - Impact on results/claims: an FCDNet test metric is not a clean held-out score. The JSON is not the final clean test set.
 
+### 2026-12-14 S3.A1a — Chen 2004 rules not copied from memory
+- Options considered: implement the commonly cited RGB/HSI inequalities without the PDF; stop until the PDF is on disk.
+- Chosen: `NEEDS_HUMAN`. No threshold was written.
+- Reason: IEEE Xplore shows "Sign In or Purchase" for DOI 10.1109/ICIP.2004.1421401. The abstract does not contain the rule equations. Secondary papers were not used as a substitute.
+- Impact on results/claims: there is no color-rule score yet.
+
 ### 2026-12-14 H4 — Firmata loopback transport (planned, not built yet)
 - Options considered: `socat` pty pair as written in tasks/03_systems.md; a Windows com0com pair; a localhost socket pair.
 - Chosen: when S3.D1a is implemented, the host parser will be tested over a localhost socket pair.

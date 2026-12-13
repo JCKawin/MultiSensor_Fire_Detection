@@ -62,3 +62,10 @@ Agent: append one block per item using EXACTLY this format. Never put secrets he
 - Put result at: `D:\fire-research-data\mmodalfire\`
 - Then agent resumes with: record SHA256, junction to `baselines/datasets/raw/mmodalfire`, and convert one laboratory folder only. The sensors are not MQ-2 or MLX90614.
 
+## S3.A1a — Chen 2004 color rules
+- Why blocked: the PDF is behind IEEE sign-in or purchase. The abstract was seen. The rule equations were not.
+- URL: https://ieeexplore.ieee.org/document/1421401
+- Human does: 1. Sign in to IEEE Xplore. 2. Save the PDF for DOI 10.1109/ICIP.2004.1421401 under `D:\fire-research-data\papers\chen2004-icip.pdf`. 3. Do not paste an IEEE cookie or password into the chat.
+- Put result at: `D:\fire-research-data\papers\chen2004-icip.pdf`
+- Then agent resumes with: copy each RGB/HSI rule and the frame-difference cue exactly as printed, with the page citation, into `systems/S3.A1a_vision_color_rule/`. Do not substitute thresholds from a later paper.
+

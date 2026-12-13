@@ -24,7 +24,7 @@
 | D2.7 | Thermal/IR sets (FLAME family, thermopile arrays) | tasks/02_datasets.md | PARTIAL | ~40 | datasets/d27_thermal_checks.md | FLAME 1/2/3 need an IEEE login; multi-GB zips not downloaded. FCDNet 3078 thermal frames converted. No fire-labeled AMG8833, MLX90640, or MLX90614 archive in the queries that were run. |
 | D2.8 | Multimodal image+sensor search (expect none) | tasks/02_datasets.md | PARTIAL | ~40 | datasets/multimodal_search.md | MmodalFire article opened; Figshare zip blocked by a WAF challenge. MultimodalGas page opened and not downloaded. No on-disk camera plus MQ-2 plus MLX90614. |
 | D2.9 | Cross-dataset dedupe + leakage report | tasks/02_datasets.md | PARTIAL | ~25 | datasets/leakage_report.md | 4288 images hashed. Cross-dataset Hamming ≤ 6 is 0. D-Fire and FASDD pixels are absent, so clean_test_ids.json is INCOMPLETE. 65/96 FCDNet test images match FCDNet train. |
-| S3.A1 | Rule-based: color-rule vision, multi-criteria sensor, EN54-style heat/flame logic | tasks/03_systems.md | TODO | | | |
+| S3.A1 | Rule-based: color-rule vision, multi-criteria sensor, EN54-style heat/flame logic | tasks/03_systems.md | IN_PROGRESS | ~10 | MANUAL_STEPS.md | A1a needs the Chen 2004 PDF (IEEE login). No color thresholds were written. A1b and A1c are not started. |
 | S3.A2 | Classical ML on sensor features | tasks/03_systems.md | TODO | | | |
 | S3.A3 | Lightweight CNN fire classifiers | tasks/03_systems.md | TODO | | | |
 | S3.A4 | Real-time detectors (YOLO family, NanoDet, RT-DETR-S) | tasks/03_systems.md | TODO | | | |

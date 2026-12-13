@@ -6,7 +6,7 @@ Columns: `ID | System | Category | Repo/URL (opened) | Commit/tag | License | En
 
 | ID | System | Category | Repo/URL | Commit | License | Env | Smoke | Metric evidence | Params | GFLOPs | Latency | Export | Status | Deviations |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S3.A1a | Color-rule fire (Chen-style) | traditional vision | reimpl | n/a | n/a | | | | n/a | n/a | | n/a | TODO | |
+| S3.A1a | Color-rule fire (Chen-style) | traditional vision | https://ieeexplore.ieee.org/document/1421401 | n/a | PDF not opened | | | | n/a | n/a | | n/a | NEEDS_HUMAN | Abstract only. DOI 10.1109/ICIP.2004.1421401. Rules not copied. |
 | S3.A1b | Multi-criteria sensor detector | traditional sensor | reimpl | n/a | n/a | | | | n/a | n/a | | n/a | TODO | |
 | S3.A1c | EN 54-style heat/flame logic | traditional | reimpl | n/a | n/a | | | | n/a | n/a | | n/a | TODO | |
 | S3.A2 | LR/SVM/RF/XGBoost/LightGBM/MLP | classical ML | sklearn etc. | | | | | | | | | | TODO | |
