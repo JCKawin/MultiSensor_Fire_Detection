@@ -1,0 +1,91 @@
+session_id,scenario,is_negative,duration_s,split
+nist_tn1947_BHBG1T1,broiling hamburgers,1,1931,val
+nist_tn1947_BHBG1T2,broiling hamburgers,1,1681,train
+nist_tn1947_BHBG1T3,broiling hamburgers,1,1711,train
+nist_tn1947_BHBG2T1,broiling hamburgers,1,1688,test
+nist_tn1947_BHBG2T2,broiling hamburgers,1,1685,test
+nist_tn1947_BHBG2T3,broiling hamburgers,1,1682,train
+nist_tn1947_BHBG3T1,broiling hamburgers,1,1682,train
+nist_tn1947_BHBG3T2,broiling hamburgers,1,1682,train
+nist_tn1947_BHBG3T3,broiling hamburgers,1,1691,train
+nist_tn1947_BHBG4T1,broiling hamburgers,1,1697,train
+nist_tn1947_BHBG4T2,broiling hamburgers,1,1682,train
+nist_tn1947_BHBG4T3,broiling hamburgers,1,1684,test
+nist_tn1947_BHBG5T1,broiling hamburgers,1,1742,train
+nist_tn1947_BHBG5T2,broiling hamburgers,1,1742,test
+nist_tn1947_BHBG5T3,broiling hamburgers,1,1864,test
+nist_tn1947_FFoamG1T1,flaming polyurethane foam,0,664,train
+nist_tn1947_FFoamG1T2,flaming polyurethane foam,0,781,train
+nist_tn1947_FFoamG1T3,flaming polyurethane foam,0,685,test
+nist_tn1947_FFoamG2T1,flaming polyurethane foam,0,783,train
+nist_tn1947_FFoamG2T2,flaming polyurethane foam,0,781,train
+nist_tn1947_FFoamG2T3,flaming polyurethane foam,0,787,val
+nist_tn1947_FFoamG3T1,flaming polyurethane foam,0,781,train
+nist_tn1947_FFoamG3T2,flaming polyurethane foam,0,796,train
+nist_tn1947_FFoamG3T3,flaming polyurethane foam,0,661,train
+nist_tn1947_FFoamG4T1,flaming polyurethane foam,0,721,train
+nist_tn1947_FFoamG4T2,flaming polyurethane foam,0,902,val
+nist_tn1947_FFoamG4T3,flaming polyurethane foam,0,721,train
+nist_tn1947_FFoamG5T1,flaming polyurethane foam,0,731,val
+nist_tn1947_FFoamG5T2,flaming polyurethane foam,0,782,test
+nist_tn1947_FFoamG5T3,flaming polyurethane foam,0,782,val
+nist_tn1947_FryHBG1T1,frying hamburger,1,849,train
+nist_tn1947_FryHBG1T2,frying hamburger,1,852,test
+nist_tn1947_FryHBG1T3,frying hamburger,1,847,train
+nist_tn1947_FryHBG2T1,frying hamburger,1,843,train
+nist_tn1947_FryHBG2T2,frying hamburger,1,844,train
+nist_tn1947_FryHBG2T3,frying hamburger,1,848,test
+nist_tn1947_FryHBG3T1,frying hamburger,1,846,train
+nist_tn1947_FryHBG3T2,frying hamburger,1,843,train
+nist_tn1947_FryHBG3T3,frying hamburger,1,843,train
+nist_tn1947_FryHBG4T1,frying hamburger,1,843,train
+nist_tn1947_FryHBG4T2,frying hamburger,1,848,train
+nist_tn1947_FryHBG4T3,frying hamburger,1,843,train
+nist_tn1947_FryHBG5T1,frying hamburger,1,861,train
+nist_tn1947_FryHBG5T2,frying hamburger,1,844,train
+nist_tn1947_FryHBG5T3,frying hamburger,1,862,train
+nist_tn1947_SFG1T1,stir-frying vegetables,1,1046,train
+nist_tn1947_SFG1T2,stir-frying vegetables,1,684,train
+nist_tn1947_SFG1T3,stir-frying vegetables,1,668,train
+nist_tn1947_SFG2T1,stir-frying vegetables,1,667,train
+nist_tn1947_SFG2T2,stir-frying vegetables,1,666,train
+nist_tn1947_SFG2T3,stir-frying vegetables,1,669,train
+nist_tn1947_SFG3T1,stir-frying vegetables,1,666,train
+nist_tn1947_SFG3T2,stir-frying vegetables,1,669,train
+nist_tn1947_SFG3T3,stir-frying vegetables,1,663,val
+nist_tn1947_SFG4T1,stir-frying vegetables,1,664,test
+nist_tn1947_SFG4T2,stir-frying vegetables,1,678,train
+nist_tn1947_SFG4T3,stir-frying vegetables,1,700,train
+nist_tn1947_SFG5T1,stir-frying vegetables,1,672,val
+nist_tn1947_SFG5T2,stir-frying vegetables,1,666,train
+nist_tn1947_SFG5T3,stir-frying vegetables,1,662,train
+nist_tn1947_SFoamG1T1,smoldering polyurethane foam,0,2268,train
+nist_tn1947_SFoamG1T2,smoldering polyurethane foam,0,2211,train
+nist_tn1947_SFoamG1T3,smoldering polyurethane foam,0,2161,train
+nist_tn1947_SFoamG2T1,smoldering polyurethane foam,0,2061,train
+nist_tn1947_SFoamG2T2,smoldering polyurethane foam,0,2141,val
+nist_tn1947_SFoamG2T3,smoldering polyurethane foam,0,2061,train
+nist_tn1947_SFoamG3T1,smoldering polyurethane foam,0,2164,train
+nist_tn1947_SFoamG3T2,smoldering polyurethane foam,0,2061,train
+nist_tn1947_SFoamG3T3,smoldering polyurethane foam,0,2129,train
+nist_tn1947_SFoamG4T1,smoldering polyurethane foam,0,2068,test
+nist_tn1947_SFoamG4T2,smoldering polyurethane foam,0,1923,train
+nist_tn1947_SFoamG4T3,smoldering polyurethane foam,0,2164,train
+nist_tn1947_SFoamG5T1,smoldering polyurethane foam,0,2161,train
+nist_tn1947_SFoamG5T2,smoldering polyurethane foam,0,2162,train
+nist_tn1947_SFoamG5T3,smoldering polyurethane foam,0,2194,train
+nist_tn1947_ToastG1T1,toasting bread,1,662,test
+nist_tn1947_ToastG1T2,toasting bread,1,595,val
+nist_tn1947_ToastG1T3,toasting bread,1,912,train
+nist_tn1947_ToastG2T1,toasting bread,1,579,train
+nist_tn1947_ToastG2T2,toasting bread,1,616,train
+nist_tn1947_ToastG2T3,toasting bread,1,544,val
+nist_tn1947_ToastG3T1,toasting bread,1,544,test
+nist_tn1947_ToastG3T2,toasting bread,1,545,train
+nist_tn1947_ToastG3T3,toasting bread,1,569,train
+nist_tn1947_ToastG4T1,toasting bread,1,544,val
+nist_tn1947_ToastG4T2,toasting bread,1,548,train
+nist_tn1947_ToastG4T3,toasting bread,1,553,val
+nist_tn1947_ToastG5T1,toasting bread,1,575,val
+nist_tn1947_ToastG5T2,toasting bread,1,547,train
+nist_tn1947_ToastG5T3,toasting bread,1,544,val

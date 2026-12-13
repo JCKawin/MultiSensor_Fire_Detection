@@ -1,0 +1,67 @@
+# NIST TN 1947 room-experiment TSVs. SCHEMA.md wins over tasks/02_datasets.md
+# for unknown ids, so this file uses src:.
+dataset: nist_tn1947
+source_file: roomdata.zip
+files: 90
+columns:
+  - source: "Counter (s)"
+    role: t_ms
+    note: Seconds from the experiment clock. Files start at -60 except ToastG2T2, which starts at -59. Stored as (counter - file minimum) * 1000.
+  - source: "CO2 (vol %)"
+    sensor_id: gas_co2
+    unit: vol_pct
+  - source: "CO (ppm vol)"
+    sensor_id: gas_co
+    unit: ppm
+  - source: "T probe (deg C)"
+    sensor_id: temp_c_generic
+    unit: degC
+    note: The file header has a trailing space. Humidity-probe thermistor. Page uncertainty 1.0 deg C.
+  - source: "Rel Hum (%)"
+    sensor_id: hum_pct_generic
+    unit: pct
+  - source: "Range (kW)"
+    sensor_id: src:Range_kW
+    unit: kW
+  - source: "HCN (ppm vol)"
+    sensor_id: gas_hcn
+    unit: ppm
+  - source: "TC #1 (deg C)"
+    sensor_id: src:TC1
+    unit: degC
+  - source: "TC #2 (deg C)"
+    sensor_id: src:TC2
+    unit: degC
+  - source: "TC #3 (deg C)"
+    sensor_id: src:TC3
+    unit: degC
+  - source: "TC #4 (deg C)"
+    sensor_id: src:TC4
+    unit: degC
+  - source: "MIC (pA)"
+    sensor_id: src:MIC_pA
+    unit: pA
+  - source: "Trans (%)"
+    sensor_id: src:Trans_pct
+    unit: pct
+  - source: "Obsc (%/ft)"
+    sensor_id: src:Obsc_pct_per_ft
+    unit: pct_per_ft
+    note: 60 files. Not mapped to smoke_obsc_pct_per_m. The page computes this from a 5.00 ft path.
+  - source: "Obsc (%/ft) smoothed"
+    sensor_id: src:Obsc_pct_per_ft
+    unit: pct_per_ft
+    note: 30 files use this header for the same channel. The smoothing window is not in the header.
+absent_project_sensors:
+  - mq2_adc
+  - flame_ch0
+  - flame_ch1
+  - flame_ch2
+  - flame_ch3
+  - flame_ch4
+  - ir_obj_c
+  - ir_amb_c
+label:
+  label_event: -1
+  label_severity: null
+  note: No per-sample fire bit. Session scenario comes from the summary workbook header.

@@ -46,6 +46,18 @@ Agent: append an entry whenever you choose between options, deviate from a paper
 - Reason: The opened `LICENSE` and the Hackster © MIT badge point at the MIT license. The grant text says "this software and associated documentation files". No separate data license was on the repo or on the opened Kaggle page (license name "Other (specified in description)", empty URL). `tasks/02_datasets.md` says an unclear license stops at a 100-sample peek.
 - Impact on results/claims: this file is not a training corpus and not a held-out metric. The peek is the first 100 rows of session `smoke_iot_s0001`, which the frozen session split assigns to test, and those rows are all label 0. A later confirmation that the CSV itself is under MIT can convert the rest without a new download. The session split recorded in `datasets/smoke_iot_checks.md` stays as written.
 
+### 2026-12-14 D2.4 — NIST obscuration unit
+- Options considered: convert `%/ft` to `%/m` and store `smoke_obsc_pct_per_m`; keep the file's unit under `src:Obsc_pct_per_ft`.
+- Chosen: `src:Obsc_pct_per_ft`, unit `pct_per_ft`, for both the plain and the `smoothed` headers.
+- Reason: the opened data page computes obscuration from a 5.00 ft path and reports `%/ft`. The canonical id is per meter. A conversion would be a derived series.
+- Impact on results/claims: later code must not read this channel as `smoke_obsc_pct_per_m`.
+
+### 2026-12-14 D2.4 — NIST session labels
+- Options considered: mark every row of a foam file as a fire; mark cooking rows as fires because they sit in a smoke-alarm experiment; leave every sample unlabeled and set `is_negative` from the workbook scenario name.
+- Chosen: `label_event=-1` on every row, `label_severity` null, `t_onset_ms` empty. Foam sessions `is_negative=0`. Broiling, frying, stir-frying, and toasting sessions `is_negative=1`.
+- Reason: the TSV has no per-sample fire bit and no ignition column. The summary workbook header, opened this session, names flaming polyurethane foam, smoldering polyurethane foam, and four cooking activities. The data page also calls `FFoamG1T1` a flaming polyurethane foam experiment. Alarm times in that workbook were not copied into `t_alarm_ref_ms`.
+- Impact on results/claims: session type is usable. A per-sample alarm metric is not. Repeats of one setup were not grouped, so the same scenario can appear in train and test. The frozen split is `datasets/nist_tn1947/session_index.csv`.
+
 ### 2026-12-14 D2.3 — unknown sensor id prefix
 - Options considered: `source_name:<original>` as written in `tasks/02_datasets.md`; `src:<original>` as written in `harness/SCHEMA.md` section 2.
 - Chosen: `src:NC0.5`, `src:NC1.0`, `src:NC2.5`, and `src:CNT`.
