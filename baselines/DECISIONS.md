@@ -82,6 +82,18 @@ Agent: append an entry whenever you choose between options, deviate from a paper
 - Reason: the Zenodo description says 08/03 through 10/03/2022 had no physical trigger and that 11/03/2022 did, and it does not give a timestamp for the trigger. Cell dates are March, not August. The workbooks are separate files, so each sheet is a session. The sensor rule splits by session.
 - Impact on results/claims: day-level scenario is usable. A per-sample alarm metric is not. The trigger day is spread across train, val, and test because same-day sheets were not grouped. The first smoke value on 2022-03-11 is not treated as proof of the paper burn.
 
+### 2026-12-14 D2.6 — Pyronear split and FIgLib labels
+- Options considered: reshuffle Pyro-SDIS into a new 70/15/15 split; download only the official val shard and keep it; map a negative FIgLib filename offset to "no smoke".
+- Chosen: convert the official val shard only. Leave FIgLib as an index of filename offsets with no class.
+- Reason: the dataset card already defines train and val. The train shards were not downloaded. The FIgLib page defines the number in the file name as seconds from visible plume appearance and does not say every earlier frame is smoke-free.
+- Impact on results/claims: Pyro-SDIS val can be used as a smoke-box eval set. It is not a fire-box set. FIgLib images are stored and are not a labeled training set.
+
+### 2026-12-14 D2.6 — BoWFire zip not kept
+- Options considered: finish the 291,275,697-byte download and peek 100 images; stop because the repository has no license file.
+- Chosen: stop the transfer, delete the partial file, status `LICENSE_UNCLEAR`.
+- Reason: master contains only a 65-byte README pointing at the downloads URL. The downloads API does not state a license. The transfer was about 120 KB/s.
+- Impact on results/claims: BoWFire is not in `datasets/processed/`.
+
 ### 2026-12-14 H4 — Firmata loopback transport (planned, not built yet)
 - Options considered: `socat` pty pair as written in tasks/03_systems.md; a Windows com0com pair; a localhost socket pair.
 - Chosen: when S3.D1a is implemented, the host parser will be tested over a localhost socket pair.
