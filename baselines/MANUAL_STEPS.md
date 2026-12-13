@@ -55,3 +55,10 @@ Agent: append one block per item using EXACTLY this format. Never put secrets he
 - Put result at: `D:\fire-research-data\flame\`
 - Then agent resumes with: row D2.7a, junction to `baselines/datasets/raw/flame`, record SHA256, and convert at most a 2,000-frame subset. The Kaggle FLAME 3 mirrors still need the token from D2.6g.
 
+## D2.8 — MmodalFire Figshare zip
+- Why blocked: the file host returns an AWS WAF challenge to curl. The article page was fetched. The zip was not.
+- URL: https://springernature.figshare.com/articles/dataset/MmodalFire_A_Multimodal_Dataset_Comprising_Video_and_Physical_Sensing_Data_for_Detecting_Indoor_Fires/28804448
+- Human does: 1. Open that URL in a browser. 2. Write down the size printed on the download button and the license heading. 3. If the printed size is under 8 GB, save the zip under `D:\fire-research-data\mmodalfire\`. 4. Do not paste a cookie or a token into the chat.
+- Put result at: `D:\fire-research-data\mmodalfire\`
+- Then agent resumes with: record SHA256, junction to `baselines/datasets/raw/mmodalfire`, and convert one laboratory folder only. The sensors are not MQ-2 or MLX90614.
+
