@@ -1,12 +1,15 @@
 """Latency, memory, CPU, and energy helpers.
 
-Laptop numbers are not Pi numbers. ``HARDWARE`` is the machine this process
-is running on. Energy is null on Windows because Intel RAPL is not present.
+Laptop numbers are not Pi numbers. ``hardware_label()`` describes the machine
+and the torch backend (CPU on Windows, ROCm when that build can see a GPU).
+Energy is Intel RAPL package energy when the sysfs files exist. It is null
+on Windows, and it is not GPU energy.
 """
 
 from __future__ import annotations
 
 import os
+import sys
 import threading
 import time
 from glob import glob
@@ -14,10 +17,11 @@ from glob import glob
 import numpy as np
 import psutil
 
-HARDWARE = (
-    "Windows 11 Home 10.0.26300, AMD Ryzen 7 7435HS 8C/16T, "
-    "32 GB RAM, AMD Radeon RX 7600S, CPU"
-)
+from fireharness.device import hardware_label
+
+# Filled at import from the live interpreter, so a Linux ROCm process does not
+# keep the Windows string that used to be hard-coded here.
+HARDWARE = hardware_label()
 
 
 def _percentiles(samples_s: list[float]) -> dict[str, float]:
@@ -107,13 +111,16 @@ def cpu_percent(fn, interval_s: float = 0.1) -> float:
 def energy_j() -> tuple[float | None, str]:
     """Read Linux Intel RAPL energy in joules, if the sysfs files exist.
 
-    On this Windows laptop the files are absent, so the result is
-    (None, "N/A (no RAPL on Windows)"). The reading is the sum of
-    energy_uj across package domains, converted by / 1e6.
+    The reading is the sum of energy_uj across package domains, converted
+    by / 1e6. Sub-domains (rapl:N:M) are skipped so DRAM is not added twice.
+    When the files are absent the result is null. On Windows that is
+    "N/A (no RAPL on this OS)".
     """
     paths = sorted(glob("/sys/class/powercap/intel-rapl:*/energy_uj"))
     if not paths:
-        return None, "N/A (no RAPL on Windows)"
+        if sys.platform.startswith("linux"):
+            return None, "N/A (RAPL sysfs not readable)"
+        return None, "N/A (no RAPL on this OS)"
     total_uj = 0
     for path in paths:
         # Only the package domain (rapl:N), not the sub-domains (rapl:N:M),

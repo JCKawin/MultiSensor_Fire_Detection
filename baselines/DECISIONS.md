@@ -28,6 +28,12 @@ Agent: append an entry whenever you choose between options, deviate from a paper
 - Reason: the approved plan is to implement baselines and existing architectures. Tier A rule systems and the harness contract do not need the reading table. Paper numbers are still entered only after the page is opened.
 - Impact on results/claims: no metric is cited from an unverified paper. STATUS.md rows L1.* stay TODO until that pass is done.
 
+### 2026-12-14 E0 — CPU on Windows, ROCm on Linux
+- Options considered: one torch pin for both machines; DirectML on the Windows RX 7600S; a ROCm wheel on Windows; separate install indexes with one runtime device helper.
+- Chosen: `setup.ps1` installs torch 2.15.0 / torchvision 0.29.2 from `https://download.pytorch.org/whl/cpu`. `setup.sh` installs the same versions from `https://download.pytorch.org/whl/rocm10.0` when `rocminfo` or `/opt/rocm` is present, and the CPU index otherwise. `FIRE_TORCH_INDEX` overrides the index. `fireharness.device.select_device()` picks the GPU when `torch.cuda.is_available()` is true. On a ROCm build that device type is still `cuda`, and the backend label is `rocm` because `torch.version.hip` is set. `FIRE_DEVICE=cpu` forces CPU. Torch is not a pyproject dependency, so a later `uv pip install -e .` does not replace the wheel.
+- Reason: Official ROCm 10.0 wheels exist for this torch version (`torch-2.15.0+rocm10.0` cp311 and `torchvision-0.29.2+rocm10.0` py3-none, index opened 2026-12-14). PyTorch documents that the ROCm build reuses the CUDA API. Windows has no matching ROCm wheel. The host kernel driver still has to work with the ROCm 10.0 userspace the wheel installs.
+- Impact on results/claims: every metrics line includes the backend from `hardware_label()`. A Windows number is CPU. A Linux number is ROCm only when the probe says so. The ONNX 1e-3 check stays on the CPU execution provider on both machines. GPU matmul in hwbench is recorded separately and is skipped on the CPU build.
+
 ### 2026-12-14 H4 — ONNX exporter
 - Options considered: legacy TorchScript exporter (`dynamo=False`); torch.export ONNX exporter (`dynamo=True`), which needs `onnxscript`.
 - Chosen: `dynamo=True` with `onnxscript==0.7.2`.

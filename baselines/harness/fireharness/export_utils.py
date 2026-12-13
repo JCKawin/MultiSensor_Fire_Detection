@@ -34,7 +34,10 @@ def export_onnx(module, sample, path: str | Path, opset: int = 17) -> dict:
 
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    module = module.eval()
+    # The numeric check is against ONNX Runtime's CPU provider, on both
+    # Windows and Linux. A module left on a ROCm device would disagree with
+    # that session, so the comparison always runs on CPU.
+    module = module.cpu().eval()
     sample = sample.detach().cpu()
     torch.onnx.export(
         module,

@@ -23,9 +23,11 @@ dependencies = [
     "onnxscript",
     "huggingface_hub",
     "kaggle",
-    "torch",
-    "torchvision",
 ]
+
+# torch and torchvision are installed by setup.ps1 or setup.sh, not by this
+# list. A single pin cannot be both the Windows CPU wheel and the Linux
+# ROCm wheel. See fireharness/device.py.
 
 [build-system]
 requires = ["setuptools>=68"]

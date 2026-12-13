@@ -22,12 +22,12 @@ Filled after `python tools/hwbench.py` writes `results/hwbench.json`.
 
 | Metric | Value |
 |---|---|
-| fp32 matmul GFLOPS (1 thread / all threads) | 129.46 GFLOPS at 1 thread (median 0.133 s); 666.93 GFLOPS at 16 threads (median 0.026 s). N=2048, 5 runs, formula `2*N**3/time/1e9`. |
-| Sequential disk read MB/s | Read 3054 MB/s, write 1187 MB/s, on a 1 GB temp file. |
+| fp32 matmul GFLOPS (1 thread / all threads) | 128.16 GFLOPS at 1 thread (median 0.134 s); 564.33 GFLOPS at 16 threads (median 0.030 s). N=2048, 5 runs, formula `2*N**3/time/1e9`. GPU matmul skipped: CPU build. |
+| Sequential disk read MB/s | Read 3252 MB/s, write 1157 MB/s, on a 1 GB temp file. |
 
 ## Constraints that affect plan (agent writes 3–6 bullets)
 
-- No NVIDIA GPU and no CUDA. Train small models (≤500k params, classical ML, short CNN runs) on CPU. Detector fine-tunes that would exceed 2 hours go to `TODO_LONG_RUNS.md` instead of being started. Required latency is CPU threads=1 and threads=4 on this Ryzen, labeled as laptop latency.
+- This Windows checkout uses the CPU wheel (`setup.ps1`). Linux with ROCm uses `setup.sh`, which installs torch 2.15.0 from the ROCm 10.0 index. Model code calls `fireharness.device.select_device()`. That is CPU here. On the ROCm build it is the GPU, reported by PyTorch as device type `cuda` with backend `rocm`. `FIRE_DEVICE=cpu` forces CPU on either OS.
 - ONNX Runtime stays the CPU build. DirectML was not installed because it replaces that package. GPU timing is not reported.
 - `energy_j` is null. Windows has no Intel RAPL sysfs. The note in every metrics file is `N/A (no RAPL on Windows)`.
 - E: is under the 15% free-disk floor (148 GB free, floor about 154 GB). Large dataset archives go to `D:\fire-research-data\` (248 GB free). Do not download full FASDD, FLAME, or Roboflow dumps onto E:.

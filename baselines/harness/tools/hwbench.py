@@ -87,6 +87,50 @@ def _disk_mbs() -> dict:
     }
 
 
+def _gpu_matmul() -> dict:
+    """2048 fp32 matmul on the selected torch device, if it is a GPU.
+
+    Skipped on the CPU wheel. The CPU numbers above stay the protocol's
+    thread benchmark. This block is extra and is labeled with the backend.
+    """
+    try:
+        from fireharness.device import describe, select_device
+    except Exception as exc:
+        return {"skipped": True, "reason": f"device helper unavailable: {exc}"}
+    info = describe()
+    if info["backend"] == "cpu":
+        return {
+            "skipped": True,
+            "reason": "CPU build (no CUDA/ROCm device)",
+            "backend": "cpu",
+            "torch": info["torch"],
+        }
+    import torch
+
+    device = select_device()
+    left = torch.randn(N, N, device=device)
+    right = torch.randn(N, N, device=device)
+    torch.mm(left, right)
+    torch.cuda.synchronize()
+    samples = []
+    for _ in range(RUNS):
+        t0 = time.perf_counter()
+        torch.mm(left, right)
+        torch.cuda.synchronize()
+        samples.append(time.perf_counter() - t0)
+    samples.sort()
+    median = samples[len(samples) // 2]
+    return {
+        "skipped": False,
+        "backend": info["backend"],
+        "gpu_name": info["gpu_name"],
+        "median_s": median,
+        "gflops": (2 * (N**3)) / median / 1e9,
+        "n": N,
+        "runs": RUNS,
+    }
+
+
 def main() -> None:
     if "--matmul" in sys.argv:
         _matmul_child()
@@ -95,10 +139,17 @@ def main() -> None:
     one = _run_matmul(1)
     many = _run_matmul(threads_all)
     disk = _disk_mbs()
+    try:
+        from fireharness.device import hardware_label
+
+        hardware = hardware_label()
+    except Exception:
+        hardware = sys.platform
     payload = {
-        "hardware": "Windows 11, AMD Ryzen 7 7435HS, AMD Radeon RX 7600S",
+        "hardware": hardware,
         "matmul_1_thread": one,
         "matmul_all_threads": many,
+        "gpu_matmul": _gpu_matmul(),
         "disk": disk,
         "formula": "GFLOPS = 2 * N**3 / median_seconds / 1e9",
     }

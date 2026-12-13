@@ -1,11 +1,11 @@
 # STATUS (agent: update after every item; keep rows in this order)
 
-**Plan summary (agent writes after Phase 0):** Windows 11 laptop, Ryzen 7 7435HS (8C/16T), 32 GB RAM, AMD Radeon RX 7600S (~4 GB), no CUDA. Harness is Python 3.11 + CPU PyTorch. Latency numbers are CPU thread counts on this laptop. E: is under the 15% free-disk floor, so large downloads go to D:. ffmpeg and aria2c are not installed (see MANUAL_STEPS.md). Literature does not gate Tier A; L1 rows stay TODO. Pi 5 is not attached, so pi_bench is written and not run.
+**Plan summary (agent writes after Phase 0):** Windows 11 laptop, Ryzen 7 7435HS (8C/16T), 32 GB RAM, AMD Radeon RX 7600S (~4 GB). This OS uses the CPU torch wheel (`harness/setup.ps1`). The same code on Linux uses the ROCm 10.0 wheel when ROCm is installed (`harness/setup.sh`); `select_device()` is CPU here and the ROCm GPU there. Latency lines are labeled with that backend. E: is under the 15% free-disk floor, so large downloads go to D:. ffmpeg and aria2c are not installed (see MANUAL_STEPS.md). Literature does not gate Tier A; L1 rows stay TODO. Pi 5 is not attached, so pi_bench is written and not run.
 
 | ID | Item | Task file | Status | Min | Evidence path | Notes |
 |---|---|---|---|---|---|---|
 | E0.1 | Hardware/software recon → env_report.md | tasks/00_environment.md | WORKING | ~20 | env_report.md | Windows equivalents of the Linux probes. ffmpeg and aria2c missing. |
-| E0.2 | Base harness env + hwbench | tasks/00_environment.md | WORKING | ~15 | results/hwbench.json | Python 3.11, torch 2.15.0+cpu, 129/667 GFLOPS. |
+| E0.2 | Base harness env + hwbench | tasks/00_environment.md | WORKING | ~40 | results/hwbench.json | Python 3.11, torch 2.15.0+cpu, 128.16/564.33 GFLOPS (1/16 threads). gpu_matmul skipped (CPU build). Linux ROCm path is setup.sh, not run here. |
 | L1.1 | Literature: split/collaborative inference | tasks/01_literature.md | TODO | | | |
 | L1.2 | Literature: cascades / wake-up / event-triggered | tasks/01_literature.md | TODO | | | |
 | L1.3 | Literature: multimodal fusion | tasks/01_literature.md | TODO | | | |

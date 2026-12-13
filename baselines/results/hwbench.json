@@ -1,22 +1,28 @@
 {
-  "hardware": "Windows 11, AMD Ryzen 7 7435HS, AMD Radeon RX 7600S",
+  "hardware": "Windows-10-10.0.26300-SP0, torch 2.15.0+cpu, backend=cpu, device=cpu, no GPU",
   "matmul_1_thread": {
-    "median_s": 0.13270080000074813,
-    "gflops": 129.463192263371,
+    "median_s": 0.1340459999992163,
+    "gflops": 128.16398239485284,
     "n": 2048,
     "runs": 5,
     "threads": 1
   },
   "matmul_all_threads": {
-    "median_s": 0.02575980000256095,
-    "gflops": 666.9255655048578,
+    "median_s": 0.030442999999650056,
+    "gflops": 564.3290472094566,
     "n": 2048,
     "runs": 5,
     "threads": 16
   },
+  "gpu_matmul": {
+    "skipped": true,
+    "reason": "CPU build (no CUDA/ROCm device)",
+    "backend": "cpu",
+    "torch": "2.15.0+cpu"
+  },
   "disk": {
-    "write_MBps": 1186.7586018279023,
-    "read_MBps": 3054.0962767960236,
+    "write_MBps": 1157.2224581622322,
+    "read_MBps": 3252.2535512886225,
     "bytes": 1073741824
   },
   "formula": "GFLOPS = 2 * N**3 / median_seconds / 1e9"

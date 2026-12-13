@@ -4,12 +4,13 @@ rootdir: E:\Inizh Iot Solutions\Fire-Machine\MultiSensor_Fire_Detection\baseline
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0, platformdirs-4.14.10
-collected 13 items
+collected 22 items
 
-tests\test_export.py .                                                   [  7%]
-tests\test_features.py .                                                 [ 15%]
-tests\test_metrics.py ......                                             [ 61%]
-tests\test_replay.py ...                                                 [ 84%]
+tests\test_device.py .........                                           [ 40%]
+tests\test_export.py .                                                   [ 45%]
+tests\test_features.py .                                                 [ 50%]
+tests\test_metrics.py ......                                             [ 77%]
+tests\test_replay.py ...                                                 [ 90%]
 tests\test_schema.py ..                                                  [100%]
 
-============================= 13 passed in 7.99s ==============================
+============================= 22 passed in 7.52s ==============================
