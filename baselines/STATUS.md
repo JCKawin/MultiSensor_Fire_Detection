@@ -11,7 +11,7 @@
 | L1.3 | Literature: multimodal fusion | tasks/01_literature.md | PARTIAL | ~20 | literature/reading_table.csv | 7 new verified rows (37 total). Seeds opened except ImageBind, whose abstract opened but the full author list was not in the extract (arXiv:2305.05665, submitter Rohit Girdhar). Under the 15-row target. Five citers per seed not collected. |
 | L1.4 | Literature: TinyML on MCUs | tasks/01_literature.md | PARTIAL | ~25 | literature/reading_table.csv | 11 new verified rows (48 total). Under the 15-row target. Five citers per seed not collected. MLPerf Tiny remaining authors were not extracted. ESP-DL README was not opened. |
 | L1.5 | Literature: fire/smoke vision | tasks/01_literature.md | PARTIAL | ~20 | literature/reading_table.csv | 17 new verified rows (65 total). The 15-row target is met. Five citers per seed were not collected. Several Pi and zero-shot hits were left out because the opened page did not render a full author list. |
-| L1.6 | Literature: multi-sensor/IoT/thermal fire + robotics | tasks/01_literature.md | TODO | | | |
+| L1.6 | Literature: multi-sensor/IoT/thermal fire + robotics | tasks/01_literature.md | PARTIAL | ~20 | literature/reading_table.csv | 10 new verified rows (75 total). Under the 15-row target. Five citers per seed were not collected. Several ESP32 and thermopile pages were left out because the author list or the year was not on the opened page. |
 | L1.7 | Standards + MCU-MPU frameworks (cite only) | tasks/01_literature.md | TODO | | | |
 | L1.8 | Gap analysis matrix | tasks/01_literature.md | TODO | | | |
 | H4.1 | Harness skeleton + SCHEMA conformance + tests | tasks/04_harness.md | WORKING | ~60 | results/H4.1/pytest.log | fireharness replay, metrics, ONNX check. |
