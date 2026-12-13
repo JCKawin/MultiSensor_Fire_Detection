@@ -9,7 +9,7 @@
 | L1.1 | Literature: split/collaborative inference | tasks/01_literature.md | PARTIAL | ~45 | literature/reading_table.csv | 19 verified rows (seeds opened). arXiv API fielded queries run. Semantic Scholar HTTP 429. Google Scholar HTML not retrieved. OpenAlex 2023-2026 citers pulled; five topical citers per seed not completed. No dataset/system catalog row. |
 | L1.2 | Literature: cascades / wake-up / event-triggered | tasks/01_literature.md | PARTIAL | ~25 | literature/reading_table.csv | 11 new verified rows (30 total in the table). Under the 15-row target. Five citers per seed not collected. Google Scholar HTML not retrieved. Closest opened gate: teja2026hierarchicalfire (ESP32 sensors, Pi, ESP32-CAM). |
 | L1.3 | Literature: multimodal fusion | tasks/01_literature.md | PARTIAL | ~20 | literature/reading_table.csv | 7 new verified rows (37 total). Seeds opened except ImageBind, whose abstract opened but the full author list was not in the extract (arXiv:2305.05665, submitter Rohit Girdhar). Under the 15-row target. Five citers per seed not collected. |
-| L1.4 | Literature: TinyML on MCUs | tasks/01_literature.md | TODO | | | |
+| L1.4 | Literature: TinyML on MCUs | tasks/01_literature.md | PARTIAL | ~25 | literature/reading_table.csv | 11 new verified rows (48 total). Under the 15-row target. Five citers per seed not collected. MLPerf Tiny remaining authors were not extracted. ESP-DL README was not opened. |
 | L1.5 | Literature: fire/smoke vision | tasks/01_literature.md | TODO | | | |
 | L1.6 | Literature: multi-sensor/IoT/thermal fire + robotics | tasks/01_literature.md | TODO | | | |
 | L1.7 | Standards + MCU-MPU frameworks (cite only) | tasks/01_literature.md | TODO | | | |
