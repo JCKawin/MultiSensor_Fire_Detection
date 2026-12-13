@@ -1,0 +1,17 @@
+datasets/raw/
+datasets/processed/
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+**/*.egg-info/
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.ncnn.*
+*.safetensors
+*.ckpt
+*.zip
+*.tar*
+results/**/*.npy

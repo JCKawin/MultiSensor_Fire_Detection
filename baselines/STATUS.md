@@ -1,0 +1,52 @@
+# STATUS (agent: update after every item; keep rows in this order)
+
+**Plan summary (agent writes after Phase 0):** Windows 11 laptop, Ryzen 7 7435HS (8C/16T), 32 GB RAM, AMD Radeon RX 7600S (~4 GB), no CUDA. Harness is Python 3.11 + CPU PyTorch. Latency numbers are CPU thread counts on this laptop. E: is under the 15% free-disk floor, so large downloads go to D:. ffmpeg and aria2c are not installed (see MANUAL_STEPS.md). Literature does not gate Tier A; L1 rows stay TODO. Pi 5 is not attached, so pi_bench is written and not run.
+
+| ID | Item | Task file | Status | Min | Evidence path | Notes |
+|---|---|---|---|---|---|---|
+| E0.1 | Hardware/software recon → env_report.md | tasks/00_environment.md | WORKING | ~20 | env_report.md | Windows equivalents of the Linux probes. ffmpeg and aria2c missing. |
+| E0.2 | Base harness env + hwbench | tasks/00_environment.md | WORKING | ~15 | results/hwbench.json | Python 3.11, torch 2.15.0+cpu, 129/667 GFLOPS. |
+| L1.1 | Literature: split/collaborative inference | tasks/01_literature.md | TODO | | | |
+| L1.2 | Literature: cascades / wake-up / event-triggered | tasks/01_literature.md | TODO | | | |
+| L1.3 | Literature: multimodal fusion | tasks/01_literature.md | TODO | | | |
+| L1.4 | Literature: TinyML on MCUs | tasks/01_literature.md | TODO | | | |
+| L1.5 | Literature: fire/smoke vision | tasks/01_literature.md | TODO | | | |
+| L1.6 | Literature: multi-sensor/IoT/thermal fire + robotics | tasks/01_literature.md | TODO | | | |
+| L1.7 | Standards + MCU-MPU frameworks (cite only) | tasks/01_literature.md | TODO | | | |
+| L1.8 | Gap analysis matrix | tasks/01_literature.md | TODO | | | |
+| H4.1 | Harness skeleton + SCHEMA conformance + tests | tasks/04_harness.md | WORKING | ~60 | results/H4.1/pytest.log | fireharness replay, metrics, ONNX check. |
+| D2.1 | Vision: D-Fire | tasks/02_datasets.md | TODO | | | |
+| D2.2 | Vision: FASDD | tasks/02_datasets.md | TODO | | | |
+| D2.3 | Sensor: smoke-detection IoT dataset | tasks/02_datasets.md | TODO | | | |
+| D2.4 | Sensor: NIST fire/smoke-alarm data | tasks/02_datasets.md | TODO | | | |
+| D2.5 | Sensor: UCI gas-sensor (MOX/MQ) sets | tasks/02_datasets.md | TODO | | | |
+| D2.6 | Vision: other fire/smoke (Corsican, BoWFire, MIVIA, FIgLib/Pyronear, Roboflow/Kaggle) | tasks/02_datasets.md | TODO | | | |
+| D2.7 | Thermal/IR sets (FLAME family, thermopile arrays) | tasks/02_datasets.md | TODO | | | |
+| D2.8 | Multimodal image+sensor search (expect none) | tasks/02_datasets.md | TODO | | | |
+| D2.9 | Cross-dataset dedupe + leakage report | tasks/02_datasets.md | TODO | | | |
+| S3.A1 | Rule-based: color-rule vision, multi-criteria sensor, EN54-style heat/flame logic | tasks/03_systems.md | TODO | | | |
+| S3.A2 | Classical ML on sensor features | tasks/03_systems.md | TODO | | | |
+| S3.A3 | Lightweight CNN fire classifiers | tasks/03_systems.md | TODO | | | |
+| S3.A4 | Real-time detectors (YOLO family, NanoDet, RT-DETR-S) | tasks/03_systems.md | TODO | | | |
+| S3.A5 | Fusion baselines (early/late/MMTM) on PROXY data | tasks/03_systems.md | TODO | | | |
+| S3.B1 | Modern detectors (RT-DETRv2, D-FINE, RF-DETR, DEIM, …) | tasks/03_systems.md | TODO | | | |
+| S3.B2 | Deep time-series models | tasks/03_systems.md | TODO | | | |
+| S3.B3 | Anomaly/one-class sensor models | tasks/03_systems.md | TODO | | | |
+| S3.B4 | Advanced fusion (cross-attn, MBT, FiLM, gated, Perceiver) | tasks/03_systems.md | TODO | | | |
+| S3.B5 | Split-computing / early-exit / CASCADE reference | tasks/03_systems.md | TODO | | | |
+| S3.D1 | MCU–MPU frameworks (Firmata B0 runnable; others documented) | tasks/03_systems.md | TODO | | | |
+| S3.D2 | TinyML toolchain feasibility on ESP32-S3 | tasks/03_systems.md | TODO | | | |
+| S3.D3 | Open-source fire systems (Pyronear etc.) comparison | tasks/03_systems.md | TODO | | | |
+| S3.C1 | Open-vocab / foundation detectors zero-shot | tasks/03_systems.md | TODO | | | |
+| S3.C2 | Small VLMs for fire verification + severity | tasks/03_systems.md | TODO | | | |
+| S3.C3 | Time-series foundation models | tasks/03_systems.md | TODO | | | |
+| S3.C4 | Quantization / export / distillation | tasks/03_systems.md | TODO | | | |
+| S3.C5 | Thermal-specific methods | tasks/03_systems.md | TODO | | | |
+| S3.C6 | Newest (≤12 mo) credible methods search | tasks/03_systems.md | TODO | | | |
+| X5.1 | Experiment: vision accuracy–latency | tasks/05_experiments.md | TODO | | | |
+| X5.2 | Experiment: sensor models | tasks/05_experiments.md | TODO | | | |
+| X5.3 | Experiment: cascade duty-cycle curve | tasks/05_experiments.md | TODO | | | |
+| X5.4 | Experiment: fusion (PROXY) | tasks/05_experiments.md | TODO | | | |
+| X5.5 | Experiment: quantization/export | tasks/05_experiments.md | TODO | | | |
+| X5.6 | pi_bench package for later Pi 5 runs | tasks/04_harness.md | PARTIAL | ~20 | harness/pi_bench/ | Package written. Not run: no Raspberry Pi on this machine. |
+| R6.1 | Final report | tasks/05_experiments.md | TODO | | | |

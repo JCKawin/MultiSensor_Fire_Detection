@@ -1,0 +1,23 @@
+{
+  "hardware": "Windows 11, AMD Ryzen 7 7435HS, AMD Radeon RX 7600S",
+  "matmul_1_thread": {
+    "median_s": 0.13270080000074813,
+    "gflops": 129.463192263371,
+    "n": 2048,
+    "runs": 5,
+    "threads": 1
+  },
+  "matmul_all_threads": {
+    "median_s": 0.02575980000256095,
+    "gflops": 666.9255655048578,
+    "n": 2048,
+    "runs": 5,
+    "threads": 16
+  },
+  "disk": {
+    "write_MBps": 1186.7586018279023,
+    "read_MBps": 3054.0962767960236,
+    "bytes": 1073741824
+  },
+  "formula": "GFLOPS = 2 * N**3 / median_seconds / 1e9"
+}

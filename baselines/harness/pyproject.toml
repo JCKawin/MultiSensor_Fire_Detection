@@ -1,0 +1,40 @@
+[project]
+name = "fireharness"
+version = "0.1.0"
+description = "Unified benchmark harness for fire-detection baselines."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "scikit-learn",
+    "scipy",
+    "matplotlib",
+    "seaborn",
+    "opencv-python-headless",
+    "pillow",
+    "imagehash",
+    "psutil",
+    "pyyaml",
+    "tqdm",
+    "pytest",
+    "onnx",
+    "onnxruntime",
+    "onnxscript",
+    "huggingface_hub",
+    "kaggle",
+    "torch",
+    "torchvision",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["fireharness*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

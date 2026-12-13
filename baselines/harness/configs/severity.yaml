@@ -1,0 +1,11 @@
+# Ordinal severity scale. Metrics read this file.
+# Do not hard-code level counts or names in model code.
+# Datasets without severity labels leave label_severity null;
+# severity metrics are skipped, never filled in.
+levels:
+  0: none
+  1: low
+  2: medium
+  3: high
+# Per-dataset numeric thresholds live with that dataset's config, not here.
+thresholds: {}
