@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | E0.1 | Hardware/software recon → env_report.md | tasks/00_environment.md | WORKING | ~20 | env_report.md | Windows equivalents of the Linux probes. ffmpeg and aria2c missing. |
 | E0.2 | Base harness env + hwbench | tasks/00_environment.md | WORKING | ~40 | results/hwbench.json | Python 3.11, torch 2.15.0+cpu, 128.16/564.33 GFLOPS (1/16 threads). gpu_matmul skipped (CPU build). Linux ROCm path is setup.sh, not run here. |
-| L1.1 | Literature: split/collaborative inference | tasks/01_literature.md | TODO | | | |
+| L1.1 | Literature: split/collaborative inference | tasks/01_literature.md | PARTIAL | ~45 | literature/reading_table.csv | 19 verified rows (seeds opened). arXiv API fielded queries run. Semantic Scholar HTTP 429. Google Scholar HTML not retrieved. OpenAlex 2023-2026 citers pulled; five topical citers per seed not completed. No dataset/system catalog row. |
 | L1.2 | Literature: cascades / wake-up / event-triggered | tasks/01_literature.md | TODO | | | |
 | L1.3 | Literature: multimodal fusion | tasks/01_literature.md | TODO | | | |
 | L1.4 | Literature: TinyML on MCUs | tasks/01_literature.md | TODO | | | |
