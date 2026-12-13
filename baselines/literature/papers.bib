@@ -485,3 +485,214 @@
   url = {https://github.com/lucianomrau/TinyML_Anomaly_Detection_for_Industrial_Machines_with_Periodic_Duty_Cycles},
   note = {Bibliographic line is from the opened GitHub README. The IEEE abstract page was not opened, so no metric is recorded.}
 }
+
+% L1.5 Fire/smoke vision. Access date 2026-12-14.
+% Seeds opened: Chen 2004, Celik and Demirel 2009, Toreyin 2006, Foggia 2015,
+% Muhammad IEEE Access 2018, Muhammad TSMC 2019, FireNet (Jadon 2019),
+% Dunnings and Breckon 2018 (Inception-OnFire family), de Venancio 2022.
+% Queries whose result pages were opened: fire detection YOLO lightweight;
+% smoke detection transformer; fire detection edge Raspberry Pi; RT-DETR fire;
+% fire smoke detection survey 2024; fire detection foundation model zero-shot.
+% Five citers per seed were not collected.
+% Not entered, because the opened page did not render a full author list:
+% FireNet Lite (IEEE COMNETSAT 2023), YOLO-ULNet (IEEE Sensors Journal 2024),
+% the ScienceDirect LLM/CLIP zero-shot framework, ZAIF, the LLaVA/CLIP
+% Springer article, SpectroFire, and the Drones 2024 Pi-5 distillation paper.
+% YOLO-World (arXiv:2401.17270) was opened and is a general open-vocabulary
+% detector, so it is not a fire row.
+% Academia.edu AI takeaways for Foggia were not used.
+
+@inproceedings{chen2004earlyfire,
+  title = {An early fire-detection method based on image processing},
+  author = {Chen, Thou-Ho and Wu, Ping-Hsueh and Chiou, Yung-Chuen},
+  booktitle = {2004 International Conference on Image Processing},
+  year = {2004},
+  volume = {3},
+  pages = {1707--1710},
+  doi = {10.1109/ICIP.2004.1421401},
+  url = {https://ieeexplore.ieee.org/document/1421401},
+  note = {Opened IEEE Xplore abstract, the ICIP 2004 program abstract, and a ResearchGate record. The program page writes Thou-Ho (Chao-Ho) Chen. No numeric detection rate is on the abstract.}
+}
+
+@article{celik2009genericcolor,
+  title = {Fire detection in video sequences using a generic color model},
+  author = {Celik, Turgay and Demirel, Hasan},
+  journal = {Fire Safety Journal},
+  year = {2009},
+  volume = {44},
+  number = {2},
+  pages = {147--158},
+  doi = {10.1016/j.firesaf.2008.05.005},
+  url = {https://www.sciencedirect.com/science/article/abs/pii/S0379711208000568},
+  note = {ScienceDirect prints Turgay Celik with a cedilla. The opened abstract states up to 99 percent fire detection rate. It does not state a false-alarm percentage.}
+}
+
+@article{toreyin2006flame,
+  title = {Computer vision based method for real-time fire and flame detection},
+  author = {Toreyin, B. Ugur and Dedeoglu, Yigithan and Gudukbay, Ugur and Cetin, A. Enis},
+  journal = {Pattern Recognition Letters},
+  year = {2006},
+  volume = {27},
+  pages = {49--58},
+  doi = {10.1016/j.patrec.2005.06.015},
+  url = {https://www.sciencedirect.com/science/article/abs/pii/S0167865505001819},
+  note = {ScienceDirect author line uses the diacritics Toreyin, Dedeoglu, Gudukbay, and Cetin. Volume and pages are from the opened Semantic Scholar record. OpenAlex labels the year 2005. No numeric rate is on the abstract.}
+}
+
+@article{foggia2015multiexpert,
+  title = {Real-Time Fire Detection for Video-Surveillance Applications Using a Combination of Experts Based on Color, Shape, and Motion},
+  author = {Foggia, Pasquale and Saggese, Alessia and Vento, Mario},
+  journal = {IEEE Transactions on Circuits and Systems for Video Technology},
+  year = {2015},
+  volume = {25},
+  number = {9},
+  pages = {1545--1556},
+  doi = {10.1109/TCSVT.2015.2392531},
+  url = {https://dl.acm.org/doi/10.1109/TCSVT.2015.2392531},
+  note = {ACM abstract and ResearchGate record opened. The abstract does not state an accuracy. Numbers shown by Academia.edu as AI takeaways were not recorded.}
+}
+
+@article{muhammad2018access,
+  title = {Convolutional Neural Networks Based Fire Detection in Surveillance Videos},
+  author = {Muhammad, Khan and Ahmad, Jamil and Mehmood, Irfan and Rho, Seungmin and Baik, Sung Wook},
+  journal = {IEEE Access},
+  year = {2018},
+  volume = {6},
+  pages = {18174--18183},
+  doi = {10.1109/ACCESS.2018.2812835},
+  url = {https://doi.org/10.1109/ACCESS.2018.2812835},
+  note = {DOAJ record and the Sejong University repository page opened. GoogLeNet-inspired. No numeric accuracy is on the opened abstract.}
+}
+
+@article{muhammad2019tsmc,
+  title = {Efficient Deep CNN-Based Fire Detection and Localization in Video Surveillance Applications},
+  author = {Muhammad, Khan and Ahmad, Jamil and Lv, Zhihan and Bellavista, Paolo and Yang, Po and Baik, Sung Wook},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics: Systems},
+  year = {2019},
+  volume = {49},
+  number = {7},
+  pages = {1419--1434},
+  doi = {10.1109/TSMC.2018.2830099},
+  url = {https://ieeexplore.ieee.org/document/8385121/},
+  note = {IEEE Xplore abstract and the Sungkyunkwan University record opened. The issue is July 2019. The DOI year is 2018. Author order follows the Sungkyunkwan record. The LJMU repository lists Yang first. SqueezeNet-inspired. No numeric accuracy is on the abstract.}
+}
+
+@article{jadon2019firenet,
+  title = {FireNet: A Specialized Lightweight Fire and Smoke Detection Model for Real-Time IoT Applications},
+  author = {Jadon, Arpit and Omama, Mohd. and Varshney, Akshay and Ansari, Mohammad Samar and Sharma, Rishabh},
+  journal = {arXiv preprint arXiv:1905.11922},
+  year = {2019},
+  url = {https://arxiv.org/abs/1905.11922},
+  note = {arXiv abstract and the GitHub README opened. The README says training used a custom set and testing included Foggia's dataset. No accuracy number is on the arXiv abstract. Code: https://github.com/arpit-jadon/FireNet-LightWeight-Network-for-Fire-Detection}
+}
+
+@inproceedings{dunnings2018onfire,
+  title = {Experimentally Defined Convolutional Neural Network Architecture Variants for Non-Temporal Real-Time Fire Detection},
+  author = {Dunnings, Andrew J. and Breckon, Toby P.},
+  booktitle = {2018 25th IEEE International Conference on Image Processing},
+  year = {2018},
+  pages = {1558--1562},
+  doi = {10.1109/ICIP.2018.8451657},
+  url = {https://github.com/tobybreckon/fire-detection-cnn},
+  note = {Semantic Scholar record and the project README opened. The README attributes 0.93 whole-image accuracy to InceptionV1-OnFire and 0.89 superpixel accuracy to SP-InceptionV1-OnFire. InceptionV3-OnFire is named as an architecture in that README. The 0.93 figure is not an InceptionV3 number.}
+}
+
+@article{samarth2019compactfire,
+  title = {Experimental Exploration of Compact Convolutional Neural Network Architectures for Non-temporal Real-time Fire Detection},
+  author = {Samarth C.A., Ganesh and Bhowmik, Neelanjan and Breckon, Toby P.},
+  journal = {arXiv preprint arXiv:1911.09010},
+  year = {2019},
+  url = {https://arxiv.org/abs/1911.09010},
+  note = {arXiv abstract opened. Follow-on to Dunnings and Breckon. The abstract's 0.96 and 0.94 figures are for an InceptionV4-based architecture. No venue beyond arXiv was on the opened page.}
+}
+
+@article{devenancio2022lowpower,
+  title = {An automatic fire detection system based on deep convolutional neural networks for low-power, resource-constrained devices},
+  author = {de Venancio, Pedro Vinicius A. B. and Lisboa, Adriano C. and Barbosa, Adriano V.},
+  journal = {Neural Computing and Applications},
+  year = {2022},
+  volume = {34},
+  pages = {15349--15368},
+  doi = {10.1007/s00521-022-07467-z},
+  url = {https://link.springer.com/article/10.1007/s00521-022-07467-z},
+  note = {Springer abstract and Crossref record opened. Printed names use Venancio and Vinicius with accents. The opened D-Fire dataset README at https://github.com/gaia-solutions-on-demand/DFireDataset says to cite this paper. The README license line was not in the extract.}
+}
+
+@article{pan2024efayolo,
+  title = {EFA-YOLO: An Efficient Feature Attention Model for Fire and Flame Detection},
+  author = {Pan, Weichao and Wang, Xu and Huan, Wenqing},
+  journal = {arXiv preprint arXiv:2409.12635},
+  year = {2024},
+  url = {https://arxiv.org/abs/2409.12635},
+  note = {arXiv abstract opened on 2026-12-14. The page shows a CC BY 4.0 link. The abstract says the parameter amount is reduced by 94.6, with no unit in that sentence, and that inference speed is improved by 88 times. No code URL is on the abstract page.}
+}
+
+@article{sun2024smokedetr,
+  title = {Smoke Detection Transformer: An Improved Real-Time Detection Transformer Smoke Detection Model for Early Fire Warning},
+  author = {Sun, Baoshan and Cheng, Xin},
+  journal = {Fire},
+  year = {2024},
+  volume = {7},
+  number = {12},
+  pages = {488},
+  doi = {10.3390/fire7120488},
+  url = {https://www.mdpi.com/2571-6255/7/12/488},
+  note = {MDPI article opened. The HTML author line did not render names. Semantic Scholar's record of the same DOI lists Baoshan Sun and Xin Cheng, and the article's Author Contributions use the initials B.S. and X.C. The abstract writes mAP50 twice, 86.2 percent and then 53.9 percent. The conclusions section instead says mAP95 improved by 2.2 percentage points.}
+}
+
+@inproceedings{ding2024rtdetrfire,
+  title = {Improved Fire and Smoke Detection Method Based on RT-DETR},
+  author = {Ding, Jiawei and Yu, Wanjun},
+  booktitle = {2024 9th International Conference on Intelligent Informatics and Biomedical Sciences},
+  year = {2024},
+  pages = {287--292},
+  doi = {10.1109/ICIIBMS62405.2024.10792794},
+  url = {https://ieeexplore.ieee.org/document/10792794/},
+  note = {IEEE Xplore abstract opened. Author names and pages are from the Semantic Scholar record of the same DOI, because the IEEE HTML extract did not list authors.}
+}
+
+@article{wu2025fireclip,
+  title = {FireCLIP: Enhancing Forest Fire Detection with Multimodal Prompt Tuning and Vision-Language Understanding},
+  author = {Wu, Shanjunxia and Qiao, Yuming and He, Sen and Zhou, Jiahao and Wang, Zhi and Li, Xin and Wang, Fei},
+  journal = {Fire},
+  year = {2025},
+  volume = {8},
+  number = {6},
+  pages = {237},
+  doi = {10.3390/fire8060237},
+  url = {https://doaj.org/article/74416e2dd8a047efb32fc93588968d96},
+  note = {DOAJ record opened for the author list. The MDPI article page was opened for the zero-shot table. ResearchGate states CC BY 4.0. A scite extract spells one author Sifan Wu; that spelling was not used.}
+}
+
+@article{cheng2024vfdsurvey,
+  title = {Visual fire detection using deep learning: A survey},
+  author = {Cheng, Guangtao and Chen, Xue and Wang, Chenyi and Li, Xiaobo and Xian, Baoyi and Yu, Hao},
+  journal = {Neurocomputing},
+  year = {2024},
+  volume = {596},
+  pages = {127975},
+  doi = {10.1016/j.neucom.2024.127975},
+  url = {https://www.sciencedirect.com/science/article/abs/pii/S092523122400746X},
+  note = {ScienceDirect author links and introduction opened. The introduction says the survey reviews 130 papers.}
+}
+
+@article{gragnaniello2024taxonomy,
+  title = {Fire and smoke detection from videos: A literature review under a novel taxonomy},
+  author = {Gragnaniello, D. and Greco, A. and Sansone, C. and Vento, B.},
+  journal = {Expert Systems with Applications},
+  year = {2024},
+  volume = {255},
+  pages = {124783},
+  doi = {10.1016/j.eswa.2024.124783},
+  url = {https://www.sciencedirect.com/science/article/pii/S0957417424016506},
+  note = {ScienceDirect abstract and the ACM abstract opened. The IRIS citation prints the authors as Gragnaniello, D., Greco, A., Sansone, C., Vento, B. Those initials were not expanded. Volume 255, Part D, 1 December 2024.}
+}
+
+@article{wang2023transformerfire,
+  title = {Early smoke and flame detection based on transformer},
+  author = {Wang, Xinzhi and Li, Mengyue and Gao, Mingke and Liu, Quanyi and Li, Zhennan and Kou, Luyao},
+  journal = {Journal of Safety Science and Resilience},
+  year = {2023},
+  url = {https://doaj.org/article/7b6e82d6d5fa45dfac5a0f3533dcda0f},
+  note = {DOAJ record opened. Volume, issue, and DOI were not on that record.}
+}
