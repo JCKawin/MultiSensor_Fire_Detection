@@ -112,6 +112,12 @@ Agent: append an entry whenever you choose between options, deviate from a paper
 - Reason: a direct HEAD of the Figshare host returned HTTP 202 with `x-amzn-waf-action: challenge`, so the zip size was not read from a page body. The fetched Mendeley HTML states perfume and smoke classes and does not state a byte size. The FireSentry GitHub license field is null, and the set is an outdoor UAV forecast bundle.
 - Impact on results/claims: no new multimodal files are in `datasets/processed/`. A later join of MmodalFire video and CSVs is not a label-only proxy if the files share the capture the article describes. That sharing is not verified until the CSVs are read.
 
+### 2026-12-14 D2.9 — FCDNet test near-duplicates left in place
+- Options considered: drop the 65 official FCDNet test images whose 64-bit phash is within Hamming 6 of an FCDNet train image; keep the official 96.
+- Chosen: keep the official 96. `clean_test_ids.json` stays `INCOMPLETE`.
+- Reason: D2.7 froze the official directories. The dataset README says augmentation made 3 versions of each source image. Cross-dataset hits at Hamming ≤ 6 were 0 on the pixels that exist. D-Fire and FASDD pixels are still absent.
+- Impact on results/claims: an FCDNet test metric is not a clean held-out score. The JSON is not the final clean test set.
+
 ### 2026-12-14 H4 — Firmata loopback transport (planned, not built yet)
 - Options considered: `socat` pty pair as written in tasks/03_systems.md; a Windows com0com pair; a localhost socket pair.
 - Chosen: when S3.D1a is implemented, the host parser will be tested over a localhost socket pair.
