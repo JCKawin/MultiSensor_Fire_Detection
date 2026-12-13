@@ -16,7 +16,7 @@
 | L1.8 | Gap analysis matrix | tasks/01_literature.md | PARTIAL | ~25 | literature/gap_analysis.md | 15-row matrix. 3 new verified rows (91 total). none found in 5 searches covers MCU aiming and a sleeping-Pi wake together. hashim2026firerover covers (a) plus partial (c) with the Pi awake. Five citers per seed were not collected. |
 | H4.1 | Harness skeleton + SCHEMA conformance + tests | tasks/04_harness.md | WORKING | ~60 | results/H4.1/pytest.log | fireharness replay, metrics, ONNX check. |
 | D2.1 | Vision: D-Fire | tasks/02_datasets.md | NEEDS_HUMAN | ~15 | datasets/dfire_checks.md | Repo 3890a75 opened. LICENSE is CC0 1.0; README keeps PublicDataset* under original providers. OneDrive images returned HTTP 401/403. No samples saved. |
-| D2.2 | Vision: FASDD | tasks/02_datasets.md | TODO | | | |
+| D2.2 | Vision: FASDD | tasks/02_datasets.md | PARTIAL | ~20 | datasets/fasdd_checks.md | ScienceDB V9 opened. CC BY-SA 4.0. 122,634 samples, 82,125,550,221 bytes. No per-zip URL, so the archive was not downloaded. Full pull is in TODO_LONG_RUNS.md. |
 | D2.3 | Sensor: smoke-detection IoT dataset | tasks/02_datasets.md | TODO | | | |
 | D2.4 | Sensor: NIST fire/smoke-alarm data | tasks/02_datasets.md | TODO | | | |
 | D2.5 | Sensor: UCI gas-sensor (MOX/MQ) sets | tasks/02_datasets.md | TODO | | | |
