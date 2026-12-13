@@ -48,3 +48,10 @@ Agent: append one block per item using EXACTLY this format. Never put secrets he
 - Put result at: the Kaggle config folder, outside the repo
 - Then agent resumes with: row D2.6g, using the token only to list dataset sizes and to download one subset under 2 GB onto `D:\fire-research-data\`.
 
+## D2.7a — FLAME 1, FLAME 2, FLAME 3
+- Why blocked: login
+- URL: https://ieee-dataport.org/open-access/flame-2-fire-detection-and-modeling-aerial-multi-spectral-image-dataset
+- Human does: 1. Create a free IEEE account. The opened pages say open-access files need a login and that IEEE membership is not required. 2. Do not download FLAME 2 item #8 (126.45 GB), item #9 (8.3 GB), or the 13.61 GB all-pairs zip. 3. For a first subset, download FLAME 1 file "3) Raw video from FLIR Vue pro R" (the file list says 43.35 MB) only. 4. On the FLAME 3 page, read the size printed on CVSubset_zip. Download it only if that size is under 2 GB, and write the size down. 5. Save files under `D:\fire-research-data\flame\`. 6. Do not use a Baidu link. FLAME2-DT is a different set.
+- Put result at: `D:\fire-research-data\flame\`
+- Then agent resumes with: row D2.7a, junction to `baselines/datasets/raw/flame`, record SHA256, and convert at most a 2,000-frame subset. The Kaggle FLAME 3 mirrors still need the token from D2.6g.
+

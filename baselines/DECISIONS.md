@@ -94,6 +94,18 @@ Agent: append an entry whenever you choose between options, deviate from a paper
 - Reason: master contains only a 65-byte README pointing at the downloads URL. The downloads API does not state a license. The transfer was about 120 KB/s.
 - Impact on results/claims: BoWFire is not in `datasets/processed/`.
 
+### 2026-12-14 D2.7 — FLAME archives left for a human
+- Options considered: download FLAME 2's 8.3 GB or 126.45 GB frame zips; download only the 543-byte label file; stop at the login sentence.
+- Chosen: `NEEDS_HUMAN`. No FLAME file was saved.
+- Reason: each opened DataPort page says the files need a logged-in user. The useful labeled archives are hundreds of MB to tens of GB. FLAME 3's zip buttons do not print a size.
+- Impact on results/claims: no FLAME pixels are in `datasets/processed/`.
+
+### 2026-12-14 D2.7 — FCDNet split and class id
+- Options considered: reshuffle the 3078 images 70/15/15; keep the bundled COCO file, which uses category id 0 and 306 images; map YOLO class 0 to COCO fire=1 and keep train/valid/test.
+- Chosen: keep the official directories. Write COCO with fire=1 and an unused smoke=2.
+- Reason: the folders already define the split. `annotations/instances_images.json` matches the valid folder (306 images, 320 boxes, max abs bbox difference 2e-5) and uses category id 0. SCHEMA categories are fire=1 and smoke=2. datasets/README.txt names the annotated class Fire.
+- Impact on results/claims: the test set is the official 96 images. The README says augmentation made 3 versions of each source image, so near-duplicates stay inside this split. These frames are not an MLX90614 series.
+
 ### 2026-12-14 H4 — Firmata loopback transport (planned, not built yet)
 - Options considered: `socat` pty pair as written in tasks/03_systems.md; a Windows com0com pair; a localhost socket pair.
 - Chosen: when S3.D1a is implemented, the host parser will be tested over a localhost socket pair.
