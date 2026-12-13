@@ -64,6 +64,24 @@ Agent: append an entry whenever you choose between options, deviate from a paper
 - Reason: SCHEMA.md is the binding contract and says not to edit it.
 - Impact on results/claims: loaders and later sensor models must look up those `src:` ids. CNT is the sample counter, not an environmental channel.
 
+### 2026-12-14 D2.5 — UCI 224 and 322 license text
+- Options considered: treat the CC BY 4.0 badge as the only license and download both zips; treat the donor sentence as the only license and skip them; record both sentences and do not download.
+- Chosen: do not download dataset 224 or dataset 322. Catalog status for the D2.5 lead is `LICENSE_UNCLEAR`.
+- Reason: each opened page says the data can be used exclusively for research and that commercial purposes are fully excluded, and the same page says CC BY 4.0 allows sharing and adaptation for any purpose with credit. The CC BY deed was opened and says the deed is not the license. The legal-code page was not fetched. A CC BY badge was not treated as cancelling the donor sentence.
+- Impact on results/claims: no drift features and no dynamic-mixture conductivity series are in `datasets/processed/`. The 351.9 MB mixtures zip was not fetched.
+
+### 2026-12-14 D2.5 — UCI 1081 left as a zip
+- Options considered: convert the 90 wide rows into sessions by inventing a 1 Hz clock from the page text; leave the zip unconverted.
+- Chosen: count `gsalc.csv` and do not write parquet.
+- Reason: the file has no time column. It is 90 lines of a gas label, a concentration, and 9000 response points. The page's 1 Hz stage description is not a column. The gases are not a fire test, and the sensors are not MQ-2.
+- Impact on results/claims: UCI 1081 is a checksummed archive only. It is not a training or eval session.
+
+### 2026-12-14 D2.5 — SB112 session labels and split
+- Options considered: mark every 2022-03-11 sample as a fire; merge the five workbooks by timestamp into one session per day; keep one session per sheet and leave samples unlabeled.
+- Chosen: `label_event=-1` and `label_severity` null on every row. Sheets dated 2022-03-11 have `is_negative=0`. The other three dates have `is_negative=1`. Split is by sheet, seed 42, and is frozen in `datasets/sb112/session_index.csv`.
+- Reason: the Zenodo description says 08/03 through 10/03/2022 had no physical trigger and that 11/03/2022 did, and it does not give a timestamp for the trigger. Cell dates are March, not August. The workbooks are separate files, so each sheet is a session. The sensor rule splits by session.
+- Impact on results/claims: day-level scenario is usable. A per-sample alarm metric is not. The trigger day is spread across train, val, and test because same-day sheets were not grouped. The first smoke value on 2022-03-11 is not treated as proof of the paper burn.
+
 ### 2026-12-14 H4 — Firmata loopback transport (planned, not built yet)
 - Options considered: `socat` pty pair as written in tasks/03_systems.md; a Windows com0com pair; a localhost socket pair.
 - Chosen: when S3.D1a is implemented, the host parser will be tested over a localhost socket pair.

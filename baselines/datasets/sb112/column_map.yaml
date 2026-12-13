@@ -1,0 +1,56 @@
+# SB112 workbooks from Zenodo 10.5281/zenodo.6616632.
+# SCHEMA.md wins over tasks/02_datasets.md for unknown ids, so this file uses src:.
+dataset: sb112
+source_record: https://zenodo.org/records/6616632
+files:
+  - smoke_sensor.xlsx
+  - co_sensor.xlsx
+  - lpg_sensor.xlsx
+  - cng_sensor.xlsx
+  - flame_sensor.xlsx
+note: One session per worksheet. Workbooks from the same calendar day were not merged.
+columns:
+  - source: time
+    role: t_ms
+    note: Cell timestamps carry offset +02:00. Stored as milliseconds since the first timestamp of that sheet.
+  - source: data_type
+    role: selects sensor_id
+  - source: unit
+    role: unit string on the sheet
+  - source: data_value
+    role: value
+mappings:
+  - data_type: Smoke
+    sensor_id: gas_smoke
+    unit: ppm
+    sheet_unit: ppm
+  - data_type: CO
+    sensor_id: gas_co
+    unit: ppm
+    sheet_unit: ppm
+  - data_type: LPG
+    sensor_id: gas_lpg
+    unit: ppm
+    sheet_unit: ppm
+  - data_type: CNG
+    sensor_id: gas_cng
+    unit: ppm
+    sheet_unit: ppm
+  - data_type: Flame_presence
+    sensor_id: src:Flame_presence
+    unit: raw
+    sheet_unit: raw values
+    note: Floats such as 0.66 and 1.33. Not flame_ch0..flame_ch4.
+absent_project_sensors:
+  - mq2_adc
+  - flame_ch0
+  - flame_ch1
+  - flame_ch2
+  - flame_ch3
+  - flame_ch4
+  - ir_obj_c
+  - ir_amb_c
+label:
+  label_event: -1
+  label_severity: null
+  note: No per-sample fire bit. is_negative is 0 only on sheets dated 2022-03-11.

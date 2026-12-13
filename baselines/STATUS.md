@@ -19,7 +19,7 @@
 | D2.2 | Vision: FASDD | tasks/02_datasets.md | PARTIAL | ~20 | datasets/fasdd_checks.md | ScienceDB V9 opened. CC BY-SA 4.0. 122,634 samples, 82,125,550,221 bytes. No per-zip URL, so the archive was not downloaded. Full pull is in TODO_LONG_RUNS.md. |
 | D2.3 | Sensor: smoke-detection IoT dataset | tasks/02_datasets.md | PARTIAL | ~30 | datasets/smoke_iot_checks.md | Blattmann final.csv 62630 rows, sha256 b30443d7. MIT grant names software and documentation, so only a 100-row peek was converted. No MQ-2, flame array, or MLX90614. |
 | D2.4 | Sensor: NIST fire/smoke-alarm data | tasks/02_datasets.md | PARTIAL | ~30 | datasets/nist_tn1947_checks.md | TN 1947 room zip converted, 90 sessions. Smoke-box zip, FR 4016 CSVs, and FCD files not downloaded. No MQ-2, flame array, or MLX90614. |
-| D2.5 | Sensor: UCI gas-sensor (MOX/MQ) sets | tasks/02_datasets.md | TODO | | | |
+| D2.5 | Sensor: UCI gas-sensor (MOX/MQ) sets | tasks/02_datasets.md | PARTIAL | ~30 | datasets/uci_gas_checks.md | UCI 224 and 322 not downloaded (CC BY text vs research-only donor sentence). UCI 1081 counted and not converted. SB112 20 sessions converted. Zenodo record does not name MQ-2. |
 | D2.6 | Vision: other fire/smoke (Corsican, BoWFire, MIVIA, FIgLib/Pyronear, Roboflow/Kaggle) | tasks/02_datasets.md | TODO | | | |
 | D2.7 | Thermal/IR sets (FLAME family, thermopile arrays) | tasks/02_datasets.md | TODO | | | |
 | D2.8 | Multimodal image+sensor search (expect none) | tasks/02_datasets.md | TODO | | | |

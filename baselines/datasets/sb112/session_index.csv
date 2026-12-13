@@ -1,0 +1,21 @@
+session_id,scenario,is_negative,duration_s,split,n,median_dt_s,gaps
+sb112_cng_2022-03-08,no physical trigger,1,40864,test,2035,20.000,0
+sb112_cng_2022-03-09,no physical trigger,1,50101,train,2494,20.000,0
+sb112_cng_2022-03-10,no physical trigger,1,86388,val,4292,20.000,0
+sb112_cng_2022-03-11,paper-burn and lighter exposure,0,1700,test,84,20.000,0
+sb112_co_2022-03-08,no physical trigger,1,40858,train,2036,20.000,0
+sb112_co_2022-03-09,no physical trigger,1,49594,train,2470,20.000,0
+sb112_co_2022-03-10,no physical trigger,1,86385,train,4300,20.000,0
+sb112_co_2022-03-11,paper-burn and lighter exposure,0,1680,val,85,19.990,0
+sb112_flame_presence_2022-03-08,no physical trigger,1,40862,test,2035,20.000,0
+sb112_flame_presence_2022-03-09,no physical trigger,1,50065,train,2492,20.000,0
+sb112_flame_presence_2022-03-10,no physical trigger,1,86386,train,4299,20.000,0
+sb112_flame_presence_2022-03-11,paper-burn and lighter exposure,0,1821,train,92,20.000,0
+sb112_lpg_2022-03-08,no physical trigger,1,40864,train,2035,20.000,0
+sb112_lpg_2022-03-09,no physical trigger,1,50059,train,2492,20.000,0
+sb112_lpg_2022-03-10,no physical trigger,1,86389,train,4292,20.000,0
+sb112_lpg_2022-03-11,paper-burn and lighter exposure,0,1842,train,85,20.000,0
+sb112_smoke_2022-03-08,no physical trigger,1,40858,val,2036,20.000,0
+sb112_smoke_2022-03-09,no physical trigger,1,50594,train,2522,20.000,0
+sb112_smoke_2022-03-10,no physical trigger,1,86385,train,4299,20.000,0
+sb112_smoke_2022-03-11,paper-burn and lighter exposure,0,1822,train,92,20.000,0
