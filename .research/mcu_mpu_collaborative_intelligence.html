@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collaborative MCU–MPU Intelligence | Research Idea</title>
+<style>
+:root{
+  --bg:#0b1020; --panel:#121a2d; --panel2:#172239; --text:#edf3ff;
+  --muted:#a9b7d0; --line:#2a3854; --cyan:#63e3e8; --blue:#8aa9ff;
+  --green:#8ce3b0; --amber:#ffd18a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top right,#1b2b4a 0,transparent 42%),var(--bg);
+ color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:1050px;margin:auto;padding:32px 22px 70px}
+.hero{padding:52px 0 34px}
+.kicker{color:var(--cyan);text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:800}
+h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+h1 span{color:var(--cyan)}
+.lead{font-size:1.15rem;color:#c8d5eb;max-width:850px}
+.pill{display:inline-block;border:1px solid #35516e;border-radius:999px;padding:5px 11px;color:#cfefff;font-size:.82rem;margin:5px 6px 0 0}
+section{margin-top:30px;background:linear-gradient(145deg,rgba(18,26,45,.96),rgba(15,22,38,.96));border:1px solid var(--line);border-radius:20px;padding:25px}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 14px}
+h3{font-size:1.05rem;margin:0 0 8px}
+p{margin:8px 0;color:#c7d3e8}
+strong{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--panel2);border:1px solid #2a3b59;border-radius:14px;padding:17px}
+.card p{font-size:.95rem}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:18px 0}
+.node{flex:1 1 145px;text-align:center;border:1px solid #3b5277;background:#192741;border-radius:12px;padding:15px 10px}
+.node b{display:block;color:var(--cyan);margin-bottom:5px}
+.arrow{align-self:center;color:var(--blue);font-size:1.5rem;font-weight:bold}
+small,.muted{color:var(--muted)}
+.callout{border-left:4px solid var(--cyan);background:#14243a;padding:14px 17px;border-radius:0 12px 12px 0;margin-top:16px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.94rem}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--cyan);font-weight:700}
+td{color:#c9d5e9}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e1a;border:1px solid var(--line);padding:15px;border-radius:12px;color:#bfe9ff;font-size:.9rem}
+ul,ol{padding-left:22px;color:#c7d3e8}
+li{margin:7px 0}
+.quote{font-size:1.18rem;color:#e6f4ff;font-weight:600}
+footer{padding:26px 5px;color:var(--muted);font-size:.85rem;text-align:center}
+@media(max-width:700px){main{padding:18px 12px 45px}.hero{padding:32px 4px 20px}section{padding:18px}.grid{grid-template-columns:1fr}.flow{display:grid;grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="kicker">Research concept • Embedded AI • Edge computing</div>
+  <h1>Collaborative Intelligence<br><span>Between an MCU and an MPU</span></h1>
+  <p class="lead">A smarter way to connect sensors, microcontrollers, and powerful processors: let the MCU process sensor data locally and send a compact, meaningful representation to the MPU—rather than making the MPU handle every raw reading.</p>
+  <div>
+    <span class="pill">ESP32-S3</span><span class="pill">Raspberry Pi 5</span><span class="pill">Multimodal sensing</span><span class="pill">Compact intermediate data</span><span class="pill">Local autonomy</span>
+  </div>
+</header>
+
+<section>
+  <h2>1. The problem we're trying to solve</h2>
+  <p>In a typical setup, sensors are connected to a microcontroller (MCU). The MCU forwards their readings to a more powerful microprocessor (MPU), such as a Raspberry Pi 5 or NVIDIA Jetson. The MPU then has to organize, preprocess, and interpret the incoming data before making a decision.</p>
+  <p>This can make the MCU behave like a simple data-forwarding device—even when it has useful processing capacity available.</p>
+  <div class="callout"><strong>Our question:</strong> What if the MCU could do some of the sensor-side computation itself, and transmit only the useful intermediate information to the MPU?</div>
+</section>
+
+<section>
+  <h2>2. The proposed idea</h2>
+  <p>We want to explore a collaborative architecture where both processors contribute computation. The MCU handles efficient, sensor-focused operations close to the hardware. The MPU remains responsible for heavier vision and higher-level inference.</p>
+  <div class="flow" aria-label="Proposed processing pipeline">
+    <div class="node"><b>Sensor bench</b>Camera + physical sensors</div>
+    <div class="arrow">→</div>
+    <div class="node"><b>MCU</b>Acquire, filter, analyze</div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Compact representation</b>Features / state / events</div>
+    <div class="arrow">→</div>
+    <div class="node"><b>MPU</b>Fuse with vision + infer</div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Decision</b>Supervise system behavior</div>
+  </div>
+  <p class="muted">The camera stream may follow its own path to the MPU, depending on the hardware and design. The compact sensor representation can be fused with visual information inside the MMTM or downstream model pipeline.</p>
+</section>
+
+<section>
+  <h2>3. What changes from the conventional approach?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Conventional pipeline</h3>
+      <p>MCU mostly reads and forwards raw sensor values. MPU repeatedly receives the data and performs much of the processing and interpretation.</p>
+      <p><strong>MCU → raw readings → MPU preprocessing → inference</strong></p>
+    </div>
+    <div class="card">
+      <h3>Collaborative pipeline</h3>
+      <p>MCU filters, extracts features, tracks changes, and creates a compact sensor state. MPU receives information that is more ready for fusion and inference.</p>
+      <p><strong>MCU → intermediate representation → MPU fusion → inference</strong></p>
+    </div>
+  </div>
+  <p class="callout"><strong>Important:</strong> This is not merely byte compression. The aim is to move appropriate computation to the MCU, reduce unnecessary data movement, and preserve the information needed for the final task.</p>
+</section>
+
+<section>
+  <h2>4. Our test-bench example</h2>
+  <p>The initial prototype is based on a sensor test bench connected to an ESP32-S3, with a Raspberry Pi 5 acting as the MPU. The system includes:</p>
+  <table>
+    <thead><tr><th>Component</th><th>Possible MCU-side processing</th><th>Compact information sent</th></tr></thead>
+    <tbody>
+      <tr><td>IR temperature sensor</td><td>Filtering, trend and peak tracking</td><td>Temperature, rate of change, thermal state</td></tr>
+      <tr><td>5-channel flame sensor</td><td>Channel pattern and persistence analysis</td><td>Flame indication, direction/intensity features</td></tr>
+      <tr><td>DHT11</td><td>Basic filtering and validity checks</td><td>Temperature and humidity state</td></tr>
+      <tr><td>Smoke sensor</td><td>Baseline tracking, threshold and anomaly analysis</td><td>Smoke level or anomaly feature</td></tr>
+      <tr><td>Two servos</td><td>Local state machine, position and limit handling</td><td>Actuator state / status flags</td></tr>
+      <tr><td>Camera</td><td>Potential lightweight preprocessing, if feasible</td><td>Image stream or selected visual features</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">The exact features, encoding, and thresholds are still research and engineering decisions. The table describes candidate operations, not validated detection logic.</p>
+</section>
+
+<section>
+  <h2>5. What is the “intermediate representation”?</h2>
+  <p>It is a compact, structured summary of sensor information. It could contain filtered measurements, trends, feature values, event flags, confidence estimates, timestamps, and validity indicators.</p>
+  <p>For illustration, instead of sending every raw sample independently, the MCU could publish a packet shaped like this:</p>
+  <pre>{
+  "timestamp": 123456,
+  "thermal_state": 2,
+  "thermal_change": 8.4,
+  "flame_features": [0.2, 0.8],
+  "smoke_anomaly": 0.76,
+  "humidity": 52,
+  "servo_state": 1,
+  "validity_flags": 15
+}</pre>
+  <p>This is an illustrative schema—not real measured data. In an embedded implementation, a compact binary packet may be preferable to JSON to reduce overhead.</p>
+</section>
+
+<section>
+  <h2>6. The MCU and MPU should cooperate—not just have a master and slave</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>MCU: local intelligence</h3>
+      <ul>
+        <li>Acquire sensors at suitable rates</li>
+        <li>Filter and extract features</li>
+        <li>Detect local events or state changes</li>
+        <li>Handle responsive actuator control</li>
+        <li>Keep defined fail-safe behavior</li>
+        <li>Report its state to the MPU</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>MPU: higher-level intelligence</h3>
+      <ul>
+        <li>Run computer vision / classification</li>
+        <li>Fuse image and sensor features</li>
+        <li>Make supervisory decisions</li>
+        <li>Send high-level commands or policies</li>
+        <li>Monitor MCU status and system health</li>
+      </ul>
+    </div>
+  </div>
+  <p>The MCU can continue defined local behavior while the MPU performs heavier inference. For safety-critical actions, local safeguards must not depend solely on the MPU or network connection.</p>
+</section>
+
+<section>
+  <h2>7. Communication and API approach</h2>
+  <p>We want a clean interface between the MCU and MPU that is not tied to one hardware pair. The first implementation can use UART; SPI can be evaluated if throughput or latency demands it. The transport should be replaceable without redesigning the feature-processing API.</p>
+  <div class="flow">
+    <div class="node"><b>Sensor drivers</b>Hardware-specific</div><div class="arrow">→</div>
+    <div class="node"><b>Processing API</b>Filtering + features</div><div class="arrow">→</div>
+    <div class="node"><b>Packet format</b>Version, timestamp, CRC</div><div class="arrow">→</div>
+    <div class="node"><b>Transport</b>UART / SPI</div><div class="arrow">→</div>
+    <div class="node"><b>MPU adapter</b>Decode + deliver to MMTM</div>
+  </div>
+  <p>Useful protocol elements include message type, sequence number, timestamp, protocol version, data-validity flags, and error checking (such as CRC). Communication can be periodic, event-triggered, or adaptive.</p>
+</section>
+
+<section>
+  <h2>8. Research direction and evaluation</h2>
+  <p>We need to test whether MCU-side processing provides a real benefit—not assume that it does. Our working research question is:</p>
+  <p class="quote">“Can resource-aware sensor processing on a microcontroller reduce data transfer and MPU workload while preserving the accuracy and latency of multimodal inference?”</p>
+  <h3>Possible experiments</h3>
+  <ol>
+    <li><strong>Baseline:</strong> forward raw sensor data; perform preprocessing on the MPU.</li>
+    <li><strong>Compression:</strong> encode raw sensor data more efficiently.</li>
+    <li><strong>Feature extraction:</strong> process and summarize sensor readings on the MCU.</li>
+    <li><strong>Adaptive/event-driven:</strong> send updates based on events or meaningful changes.</li>
+    <li><strong>Future extension:</strong> run a small learned model on the MCU and transfer its features.</li>
+  </ol>
+  <h3>Metrics to compare</h3>
+  <div class="grid">
+    <div class="card"><strong>Communication</strong><p>Bytes per second, packet rate, packet loss</p></div>
+    <div class="card"><strong>Compute</strong><p>MCU and MPU CPU utilization, memory usage</p></div>
+    <div class="card"><strong>Performance</strong><p>End-to-end latency, inference time</p></div>
+    <div class="card"><strong>Quality and power</strong><p>Accuracy / F1 score, energy consumption</p></div>
+  </div>
+  <p class="callout">A key trade-off: compact features can save resources, but they may discard information. We need to measure the impact on the final model’s performance.</p>
+</section>
+
+<section>
+  <h2>9. Why this could be useful</h2>
+  <ul>
+    <li>Make better use of computation available on the MCU.</li>
+    <li>Reduce unnecessary raw-data transfers and repeated MPU preprocessing.</li>
+    <li>Build a reusable MCU–MPU API across different boards.</li>
+    <li>Support more responsive, locally autonomous sensor behavior.</li>
+    <li>Explore scalable edge-AI systems that distribute work by hardware capability.</li>
+  </ul>
+  <p>Potential applications include robotics, smart sensing, industrial monitoring, environmental systems, and multimodal embedded AI.</p>
+</section>
+
+<section>
+  <h2>10. The idea in one minute</h2>
+  <p class="quote">“Our idea is to make the microcontroller an intelligent edge node instead of just a sensor data transmitter. The MCU processes the sensor readings locally, extracts useful features, and sends a compact intermediate representation to the Raspberry Pi. The Pi then combines that information with camera data and runs the heavier AI model. This way, computation is shared between the MCU and MPU, communication can be more efficient, and the MCU can maintain local behavior instead of waiting for instructions for every operation. We want to build a hardware-independent API and evaluate whether this architecture reduces workload and latency without compromising inference quality.”</p>
+</section>
+
+<footer>
+  Research concept / proposed architecture • Prototype target: ESP32-S3 + Raspberry Pi 5<br>
+  This document describes a research proposal. Novelty, feasibility, and performance benefits require literature review and experimental validation.
+</footer>
+</main>
+</body>
+</html>
