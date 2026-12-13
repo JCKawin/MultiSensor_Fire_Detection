@@ -40,6 +40,18 @@ Agent: append an entry whenever you choose between options, deviate from a paper
 - Reason: On torch 2.15.0+cpu the legacy exporter emits a deprecation warning and is the path scheduled for removal. The dynamo export of a linear layer matched PyTorch within 1e-3 on 10 samples (`tests/test_export.py`).
 - Impact on results/claims: none on detection metrics. Later neural exports use this helper, so a failure still blocks that system's export rather than being hidden.
 
+### 2026-12-14 D2.3 — smoke IoT data license
+- Options considered: treat the repo MIT grant as covering `data/final.csv`; treat the grant as software-only and stop at a 100-row peek; skip the file.
+- Chosen: `LICENSE_UNCLEAR`. The full CSV stays at `D:\fire-research-data\smoke_iot\final.csv` for the checksum and the checks. Only the first 100 data rows were written to `datasets/processed/smoke_iot/`.
+- Reason: The opened `LICENSE` and the Hackster © MIT badge point at the MIT license. The grant text says "this software and associated documentation files". No separate data license was on the repo or on the opened Kaggle page (license name "Other (specified in description)", empty URL). `tasks/02_datasets.md` says an unclear license stops at a 100-sample peek.
+- Impact on results/claims: this file is not a training corpus and not a held-out metric. The peek is the first 100 rows of session `smoke_iot_s0001`, which the frozen session split assigns to test, and those rows are all label 0. A later confirmation that the CSV itself is under MIT can convert the rest without a new download. The session split recorded in `datasets/smoke_iot_checks.md` stays as written.
+
+### 2026-12-14 D2.3 — unknown sensor id prefix
+- Options considered: `source_name:<original>` as written in `tasks/02_datasets.md`; `src:<original>` as written in `harness/SCHEMA.md` section 2.
+- Chosen: `src:NC0.5`, `src:NC1.0`, `src:NC2.5`, and `src:CNT`.
+- Reason: SCHEMA.md is the binding contract and says not to edit it.
+- Impact on results/claims: loaders and later sensor models must look up those `src:` ids. CNT is the sample counter, not an environmental channel.
+
 ### 2026-12-14 H4 — Firmata loopback transport (planned, not built yet)
 - Options considered: `socat` pty pair as written in tasks/03_systems.md; a Windows com0com pair; a localhost socket pair.
 - Chosen: when S3.D1a is implemented, the host parser will be tested over a localhost socket pair.

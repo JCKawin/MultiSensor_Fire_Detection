@@ -1,0 +1,93 @@
+# Column map for Stefan Blattmann's smoke-detection CSV.
+# SCHEMA.md uses src:<original> for unknown sensors. tasks/02_datasets.md says
+# source_name:<original>. SCHEMA.md is the binding contract, so this file uses src:.
+dataset: smoke_iot
+source_file: data/final.csv
+commit: e1b9d33cbca5885e2bb68fe4467e6e6960eebf91
+file_header:
+  - Temperature[C]
+  - Humidity[%]
+  - TVOC[ppb]
+  - eCO2[ppm]
+  - Raw H2
+  - Raw Ethanol
+  - Pressure[hPa]
+  - PM1.0
+  - PM2.5
+  - NC0.5
+  - NC1.0
+  - NC2.5
+  - Fire Alarm
+  - CNT
+  - UTC
+absent_project_sensors:
+  - mq2_adc
+  - flame_ch0
+  - flame_ch1
+  - flame_ch2
+  - flame_ch3
+  - flame_ch4
+  - ir_obj_c
+  - ir_amb_c
+columns:
+  - source: Temperature[C]
+    sensor_id: temp_c_generic
+    unit: degC
+    note: Column suffix is [C]. FireLogger.ino writes sht31.readTemperature().
+  - source: Humidity[%]
+    sensor_id: hum_pct_generic
+    unit: pct
+    note: Column suffix is [%]. The sketch comment calls the SHT31 reading %RH.
+  - source: TVOC[ppb]
+    sensor_id: tvoc_ppb
+    unit: ppb
+    note: Column suffix and the Hackster page both say parts per billion. The sketch writes sgp30.TVOC.
+  - source: eCO2[ppm]
+    sensor_id: eco2_ppm
+    unit: ppm
+    note: Column suffix says ppm. The Hackster page calls it a CO2-equivalent concentration. The sketch writes sgp30.eCO2.
+  - source: Raw H2
+    sensor_id: h2_raw
+    unit: raw
+    note: Hackster says raw molecular hydrogen, not compensated. No physical unit is named. The sketch writes sgp30.rawH2.
+  - source: Raw Ethanol
+    sensor_id: ethanol_raw
+    unit: raw
+    note: Hackster says raw ethanol gas. No physical unit is named. The sketch writes sgp30.rawEthanol.
+  - source: Pressure[hPa]
+    sensor_id: pressure_hpa
+    unit: hPa
+    note: Column suffix is [hPa]. The sketch writes bmp388.pressure / 100.0.
+  - source: PM1.0
+    sensor_id: pm1
+    unit: unknown
+    note: Hackster describes particulate matter of size < 1.0 um and does not name a mass unit. The sketch writes sps30 field m.mc_1p0. The Sensirion header was not opened, so the unit stays unknown.
+  - source: PM2.5
+    sensor_id: pm25
+    unit: unknown
+    note: Hackster describes the 1.0 um to 2.5 um particulate-matter bin and does not name a mass unit. The sketch writes m.mc_2p5.
+  - source: NC0.5
+    sensor_id: src:NC0.5
+    unit: unknown
+    note: Hackster calls this the number concentration of particles < 0.5 um and does not name the unit. The sketch writes m.nc_0p5.
+  - source: NC1.0
+    sensor_id: src:NC1.0
+    unit: unknown
+    note: Hackster calls this the 0.5 um to 1.0 um number-concentration bin. The sketch writes (m.nc_1p0 - m.nc_0p5), not the raw nc_1p0 field.
+  - source: NC2.5
+    sensor_id: src:NC2.5
+    unit: unknown
+    note: Hackster calls this the 1.0 um to 2.5 um number-concentration bin. The sketch writes (m.nc_2p5 - m.nc_1p0), not the raw nc_2p5 field.
+  - source: CNT
+    sensor_id: src:CNT
+    unit: count
+    note: Sample counter. Hackster says it is not a training feature. It is not an environmental sensor.
+  - source: Fire Alarm
+    role: label_event
+    note: Per-sample binary label. Hackster says 1 means a fire is there. It is not the 0-3 severity scale, so label_severity stays null. The sketch sets this from a button.
+  - source: UTC
+    role: t_ms
+    note: Unix seconds. Stored as milliseconds since that session's first UTC value. Not a sensor row.
+ignored_sketch_column:
+  source: Pizza Alarm
+  note: FireLogger.ino writes Pizza Alarm. final.csv has no such column. Hackster's pasted sample row has 16 fields; this file has 15.
