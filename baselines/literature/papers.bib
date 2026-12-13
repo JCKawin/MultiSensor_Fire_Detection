@@ -940,3 +940,35 @@
   url = {https://esphome.io/components/esp32/},
   note = {Opened 2026-12-14. Configuration is YAML that is compiled to device firmware. The ESP32 page lists variants including esp32s3 and frameworks Arduino and ESP-IDF. The license name was not on the opened page.}
 }
+
+% L1.8. Three works opened while checking whether any fire system
+% both aims from the MCU and wakes a sleeping Pi. Access date 2026-12-14.
+
+@article{hashim2026firerover,
+  title = {Autonomous Fire Extinguisher Rover with Self-Preservation and Automatic Emergency Alert System},
+  author = {Muhammed Hashim K and Shahnad Babu P P and Sinan Shihab and Fardhil Aboo and Shanooja K},
+  journal = {International Journal for Research in Applied Science and Engineering Technology},
+  year = {2026},
+  doi = {10.22214/ijraset.2026.83889},
+  url = {https://www.ijraset.com/research-paper/autonomous-fire-extinguisher-rover-with-self-preservation},
+  note = {Journal HTML opened 2026-12-14. Volume, issue, and pages were not on that page. Year is taken from the DOI printed on the page. A separate PDF extract spells the first author Muhammad and the third author Shiha; this entry follows the journal HTML. The page assigns actuation to the ESP32 and vision to a Raspberry Pi 4. It does not say the Pi sleeps.}
+}
+
+@inproceedings{nafis2024quantizedfire,
+  title = {An Efficient IoT-based Fire Detection System Using Quantized Deep Learning Model on Resource-Constrained Devices},
+  author = {Farhan Ahmad Nafis and Nahiduzzaman Akib and Gourab Saha and Md. Saadman Sakib Alvi and Md. Imtiaz Ahammed and Affifa Jahan Anonna},
+  booktitle = {2024 27th International Conference on Computer and Information Technology (ICCIT)},
+  year = {2024},
+  doi = {10.1109/ICCIT64611.2024.11021729},
+  url = {https://ieeexplore.ieee.org/document/11021729/},
+  note = {Xplore abstract retrieved 2026-12-14. It states test accuracy 96.48 percent, pruned-model accuracy 88 percent, quantized size 1.8 MB, inference 1.9 mS, and average power 5.3 W. That abstract extract did not list authors and did not describe the hardware. Author names and the two-processor layout are from the author-uploaded PDF header returned with the same search: an ESP32 with an MQ-2, a flame sensor, and a DHT11 sends serial data so a Raspberry Pi 4 turns its camera on. The PDF extract does not mention a servo or a suspended Pi.}
+}
+
+@misc{singh2025flames,
+  title = {FLAMES -- Fire Localization and Monitoring for Emergency Situations},
+  author = {Neil Singh and Lauren Caccamise and Ronex Faustin},
+  year = {2025},
+  howpublished = {University of Central Florida senior-design paper},
+  url = {https://www.ece.ucf.edu/seniordesign/sp2025su2025/g06/Flames_Conference_Paper.pdf},
+  note = {PDF opened 2026-12-14. ESP32-WROOM-32D drives a stepper scan and photodiode flicker analysis. A Raspberry Pi 5 camera runs YCbCr in parallel. An Artix-7 coordinates flags. The PDF does not say the Pi sleeps. The references print https://github.com/laurencacc/FLAMES; that repository page was not opened. Year is taken from the course path sp2025 and a reference access date of 6 July 2025. No detection-rate number was copied.}
+}
